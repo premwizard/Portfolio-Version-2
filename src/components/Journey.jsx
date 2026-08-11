@@ -7,9 +7,9 @@ const experienceData = [
     id: 1,
     title: 'AI Engineer Intern',
     organization: 'ECLearnix Edtech Private Limited',
-    duration: 'Apr 2026 – Present',
+    duration: 'Apr 2026 – July 2026',
     description: 'Contributed to the development of 4 AI-driven applications and intelligent systems using Python, Machine Learning, DeepLearning, and Generative AI technologies. Worked on projects including an MCP-based AI agent system, a Text-to-Design AI platform, an AI-powered UI/UX automation tool, and an intelligent workflow automation system. Implemented LLM integrations, prompt engineering pipelines, backend modules, and AI-driven automation workflows to enhance system efficiency and user experience. Collaborated in an offline development environment to build scalable and production-ready AI solutions.',
-    isCurrent: true,
+    isCurrent: false,
   },
   {
     id: 2,
