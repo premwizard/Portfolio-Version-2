@@ -117,12 +117,16 @@ const WebGLRecovery = () => {
     const handleContextRestored = () => {
       console.warn("WebGL Context Restored");
     };
-    gl.domElement.addEventListener('webglcontextlost', handleContextLost);
-    gl.domElement.addEventListener('webglcontextrestored', handleContextRestored);
+    const canvas = gl.domElement;
+    if (canvas) {
+      canvas.addEventListener('webglcontextlost', handleContextLost);
+      canvas.addEventListener('webglcontextrestored', handleContextRestored);
+    }
     return () => {
-      gl.domElement.removeEventListener('webglcontextlost', handleContextLost);
-      gl.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
-      gl.dispose();
+      if (canvas) {
+        canvas.removeEventListener('webglcontextlost', handleContextLost);
+        canvas.removeEventListener('webglcontextrestored', handleContextRestored);
+      }
     };
   }, [gl]);
   return null;
@@ -130,9 +134,11 @@ const WebGLRecovery = () => {
 
 const PostFX = () => {
   const [intensity, setIntensity] = useState(2.0);
+  const { gl } = useThree();
 
   useFrame(() => {
     try {
+      if (!gl || !gl.getContext()) return;
       const targetIntensity = activePeakStrikes.current > 0 ? 4.5 : 2.0;
       // Guarded setState to prevent infinite re-renders
       if (Math.abs(targetIntensity - intensity) > 0.05) {
@@ -142,6 +148,8 @@ const PostFX = () => {
       console.error("Crash source PostFX:", { message: err.message, stack: err.stack });
     }
   });
+
+  if (!gl || !gl.getContext()) return null;
 
   return (
     <EffectComposer>
