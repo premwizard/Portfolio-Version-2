@@ -501,12 +501,15 @@ function ChessPiece({
             transform: 'rotateY(180deg)',
           }}
         >
-          <img
-            src={cert.image}
-            alt=""
-            className="h-[55%] w-full object-cover opacity-90"
-            loading="lazy"
-          />
+          {flipped && (
+            <img
+              src={cert.image}
+              alt=""
+              className="h-[55%] w-full object-cover opacity-90"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <div className="flex flex-col gap-0.5 px-2 py-2">
             <p className="line-clamp-3 text-left text-[0.65rem] font-semibold leading-tight text-[var(--tx)] sm:text-[0.75rem]">
               {cert.title}

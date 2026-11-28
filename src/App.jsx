@@ -1,22 +1,22 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { FaGithub, FaLinkedinIn, FaYoutube, FaXTwitter,  } from 'react-icons/fa6';
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { motion } from 'framer-motion';
+import { FaGithub, FaLinkedinIn, FaYoutube, FaXTwitter } from 'react-icons/fa6';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Journey from './components/Journey';
-import SkillsCarousel from './components/SkillsCarousel';
-import Certificates from './components/Certificates';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
-import Testimonials from './components/Testimonials';
 import LoadingScreen from './components/LoadingScreen';
 
-// Lazy loaded heavy components
+// Lazy loaded below-the-fold sections for faster initial load
+const About = React.lazy(() => import('./components/About'));
+const Journey = React.lazy(() => import('./components/Journey'));
+const SkillsCarousel = React.lazy(() => import('./components/SkillsCarousel'));
+const Certificates = React.lazy(() => import('./components/Certificates'));
+const Projects = React.lazy(() => import('./components/Projects'));
+const Testimonials = React.lazy(() => import('./components/Testimonials'));
+const Contact = React.lazy(() => import('./components/Contact'));
+
+// Lazy loaded ambient / interactive background effects
 const ParticleBackground = React.lazy(() => import('./components/ParticleBackground'));
 const ThreeLightning = React.lazy(() => import('./components/effects/ThreeLightning'));
 const AudioToggle = React.lazy(() => import('./components/AudioToggle'));
@@ -26,21 +26,20 @@ const CustomCursor = React.lazy(() => import('./components/CustomCursor'));
 const Review = React.lazy(() => import('./pages/Review'));
 const AdminTestimonials = React.lazy(() => import('./pages/AdminTestimonials'));
 
-// Utils
-import { incrementVisitorCount } from './utils/visitorCounter';
-
 const Portfolio = ({ visitorCount }) => (
   <>
     <Navbar />
     <main>
       <Hero />
-      <About />
-      <Journey />
-      <SkillsCarousel />
-      <Certificates />
-      <Projects />
-      <Testimonials />
-      <Contact />
+      <Suspense fallback={null}>
+        <About />
+        <Journey />
+        <SkillsCarousel />
+        <Certificates />
+        <Projects />
+        <Testimonials />
+        <Contact />
+      </Suspense>
     </main>
 
     <footer className="bg-[var(--bg)] border-t border-[var(--acc)]/15 mt-20">
@@ -66,7 +65,7 @@ const Portfolio = ({ visitorCount }) => (
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
+                transition={{ duration: 0.6 }}
                 className="mt-6 inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[var(--acc)]/5 border border-[var(--acc)]/20 shadow-[0_0_15px_rgba(212,150,122,0.1)] text-[var(--acc)] backdrop-blur-sm"
               >
                 <span className="relative flex h-2.5 w-2.5">
@@ -105,68 +104,64 @@ const Portfolio = ({ visitorCount }) => (
 );
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [effectsReady, setEffectsReady] = useState(false);
   const [visitorCount, setVisitorCount] = useState(null);
 
   useEffect(() => {
-    window.history.scrollRestoration = "manual";
+    window.history.scrollRestoration = 'manual';
 
-    // Handle URL hash on initial load
     if (window.location.hash) {
       window.location.hash = '';
     }
 
     window.scrollTo({
       top: 0,
-      behavior: "instant"
+      behavior: 'instant',
     });
 
-    const initVisitorCount = async () => {
-      const count = await incrementVisitorCount();
-      if (count !== null) {
-        setVisitorCount(count);
-      }
-    };
-    initVisitorCount();
+    // Defer ambient effects and visitor counter until after initial paint
+    const scheduleIdle = window.requestIdleCallback || ((cb) => window.setTimeout(cb, 150));
+    const cancelIdle = window.cancelIdleCallback || window.clearTimeout;
+
+    const idleId = scheduleIdle(() => {
+      setEffectsReady(true);
+
+      import('./utils/visitorCounter')
+        .then(({ incrementVisitorCount }) => incrementVisitorCount())
+        .then((count) => {
+          if (count !== null) setVisitorCount(count);
+        })
+        .catch(() => {
+          // Non-critical telemetry; fail silently
+        });
+    });
+
+    return () => cancelIdle(idleId);
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-platinum relative selection:bg-primary/30 transition-colors duration-300"
+    <div
+      className="min-h-screen bg-background text-platinum relative selection:bg-primary/30 transition-colors duration-300"
       style={{ selectionBackgroundColor: 'var(--color-primary)', selectionColor: '#b8ccd8' }}
     >
-      <React.Suspense fallback={null}>
-        <CustomCursor />
-        <ParticleBackground />
-        <ThreeLightning />
-        <AudioToggle />
-      </React.Suspense>
+      {effectsReady && (
+        <Suspense fallback={null}>
+          <CustomCursor />
+          <ParticleBackground />
+          <ThreeLightning />
+          <AudioToggle />
+        </Suspense>
+      )}
 
-      <AnimatePresence mode="wait">
-        {isLoading ? (
-          <LoadingScreen
-            key="loading"
-            isLoading
-            onComplete={() => setIsLoading(false)}
-          />
-        ) : (
-          <motion.div
-            key="main"
-            className="relative z-10"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, ease: [0.42, 0, 0.58, 1] }}
-          >
-            <React.Suspense fallback={<LoadingScreen isLoading={true} />}>
-              <Routes>
-                <Route path="/" element={<Portfolio visitorCount={visitorCount} />} />
-                <Route path="/review" element={<Review />} />
-                <Route path="/admin/testimonials" element={<AdminTestimonials />} />
-              </Routes>
-            </React.Suspense>
-            <ToastContainer theme="dark" position="bottom-right" />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div className="relative z-10">
+        <Suspense fallback={<LoadingScreen isLoading />}>
+          <Routes>
+            <Route path="/" element={<Portfolio visitorCount={visitorCount} />} />
+            <Route path="/review" element={<Review />} />
+            <Route path="/admin/testimonials" element={<AdminTestimonials />} />
+          </Routes>
+        </Suspense>
+      </div>
     </div>
   );
 }

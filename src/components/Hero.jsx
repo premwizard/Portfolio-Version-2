@@ -82,8 +82,20 @@ const Hero = () => {
   const fullText = 'PREM M';
   const [roleIndex, setRoleIndex] = useState(0);
   const [scrollIndicatorVisible, setScrollIndicatorVisible] = useState(true);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : false
+  );
   const sectionRef = useRef(null);
-  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
+  const glowRef = useRef(null);
+  const mouseRafRef = useRef(null);
+  const mouseCoordsRef = useRef({ x: -1000, y: -1000 });
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     let currentText = '';
@@ -135,11 +147,23 @@ const Hero = () => {
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (mouseRafRef.current) cancelAnimationFrame(mouseRafRef.current);
+    };
   }, []);
 
   const handleMouseMove = (e) => {
-    setMousePos({ x: e.clientX, y: e.clientY });
+    mouseCoordsRef.current.x = e.clientX;
+    mouseCoordsRef.current.y = e.clientY;
+    if (mouseRafRef.current) return;
+    mouseRafRef.current = requestAnimationFrame(() => {
+      mouseRafRef.current = null;
+      if (glowRef.current) {
+        const { x, y } = mouseCoordsRef.current;
+        glowRef.current.style.background = `radial-gradient(600px circle at ${x}px ${y}px, color-mix(in srgb, var(--acc) 4%, transparent), transparent 40%)`;
+      }
+    });
   };
 
   return (
@@ -155,12 +179,10 @@ const Hero = () => {
         <div className="absolute top-0 right-0 h-full w-[60%] bg-[radial-gradient(ellipse_at_right,_var(--tw-gradient-stops))] from-[var(--acc)]/15 via-[var(--acc)]/5 to-transparent blur-[80px] transition-colors duration-300" />
       </div>
 
-      {/* 2. Mouse Glow Effect - Preserved as requested */}
-      <motion.div
+      {/* 2. Mouse Glow Effect - Direct DOM update via rAF to avoid re-renders */}
+      <div
+        ref={glowRef}
         className="pointer-events-none fixed inset-0 z-0 mix-blend-screen transition-opacity duration-300"
-        animate={{
-          background: `radial-gradient(600px circle at ${mousePos.x}px ${mousePos.y}px, color-mix(in srgb, var(--acc) 4%, transparent), transparent 40%)`
-        }}
       />
 
       {/* Note: The main background color, noise texture, and micro particles 
@@ -265,10 +287,12 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        {/* 7. Improve Right-Side Animation */}
-        <div className="hidden lg:flex w-full flex-1 items-center justify-center pointer-events-auto">
-          <HeroIllustration />
-        </div>
+        {/* 7. Improve Right-Side Animation (desktop only so mobile never runs hidden 60fps canvas) */}
+        {isDesktop && (
+          <div className="hidden lg:flex w-full flex-1 items-center justify-center pointer-events-auto">
+            <HeroIllustration />
+          </div>
+        )}
       </div>
 
       <motion.div

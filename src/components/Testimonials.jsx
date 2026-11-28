@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { supabase, isSupabaseReachable, markSupabaseNetworkError } from '../lib/supabase';
 import { FaQuoteLeft, FaStar, FaLinkedin } from 'react-icons/fa';
 import Avatar from './Avatar';
 
@@ -24,6 +24,11 @@ const Testimonials = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchTestimonials = async () => {
+    if (!supabase || !isSupabaseReachable()) {
+      setIsLoading(false);
+      return;
+    }
+
     try {
       const { data, error } = await supabase
         .from('testimonials')
@@ -31,10 +36,13 @@ const Testimonials = () => {
         .eq('status', 'approved')
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
-      setTestimonials(data);
+      if (error) {
+        markSupabaseNetworkError(error);
+        return;
+      }
+      setTestimonials(Array.isArray(data) ? data : []);
     } catch (error) {
-      console.error('Failed to load testimonials', error);
+      markSupabaseNetworkError(error);
     } finally {
       setIsLoading(false);
     }

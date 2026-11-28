@@ -1,6 +1,36 @@
-import { supabase } from '../lib/supabase';
+import { supabase, isSupabaseReachable, markSupabaseNetworkError } from '../lib/supabase';
+
+const VISITED_KEY = 'portfolio_visited';
+const CACHED_COUNT_KEY = 'portfolio_visitor_count';
+const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000;
+
+let inFlightIncrement = null;
+
+const getCachedCount = () => {
+  try {
+    const raw = localStorage.getItem(CACHED_COUNT_KEY);
+    const parsed = raw ? parseInt(raw, 10) : NaN;
+    return Number.isFinite(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+};
+
+const setCachedCount = (count) => {
+  try {
+    if (Number.isFinite(count)) {
+      localStorage.setItem(CACHED_COUNT_KEY, String(count));
+    }
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+};
 
 export const getVisitorCount = async () => {
+  if (!supabase || !isSupabaseReachable()) {
+    return getCachedCount();
+  }
+
   try {
     const { data, error } = await supabase
       .from('portfolio_stats')
@@ -8,47 +38,80 @@ export const getVisitorCount = async () => {
       .eq('id', 1)
       .single();
 
-    if (error) throw error;
-    return data.visits;
+    if (error) {
+      markSupabaseNetworkError(error);
+      return getCachedCount();
+    }
+
+    const visits = data?.visits ?? null;
+    if (visits !== null) setCachedCount(visits);
+    return visits;
   } catch (error) {
-    console.error('Error fetching visitor count:', error);
-    return null;
+    markSupabaseNetworkError(error);
+    return getCachedCount();
   }
 };
 
 export const incrementVisitorCount = async () => {
-  try {
-    // Check localStorage
-    const lastVisit = localStorage.getItem('portfolio_visited');
-    const now = new Date().getTime();
-    
-    // 24 hours in milliseconds
-    const twentyFourHours = 24 * 60 * 60 * 1000;
+  if (inFlightIncrement) return inFlightIncrement;
 
-    if (lastVisit && (now - parseInt(lastVisit, 10) < twentyFourHours)) {
-      // Not enough time passed, just return current count without incrementing
-      return await getVisitorCount();
+  inFlightIncrement = (async () => {
+    if (!supabase || !isSupabaseReachable()) {
+      return getCachedCount();
     }
 
-    // Need to increment
-    const currentCount = await getVisitorCount();
-    if (currentCount === null) return null;
+    try {
+      let lastVisit = null;
+      try {
+        lastVisit = localStorage.getItem(VISITED_KEY);
+      } catch {
+        // Ignore storage errors
+      }
 
-    const newCount = currentCount + 1;
+      const now = Date.now();
+      if (lastVisit && now - parseInt(lastVisit, 10) < TWENTY_FOUR_HOURS) {
+        return await getVisitorCount();
+      }
 
-    const { error } = await supabase
-      .from('portfolio_stats')
-      .update({ visits: newCount })
-      .eq('id', 1);
+      const { data, error: fetchError } = await supabase
+        .from('portfolio_stats')
+        .select('visits')
+        .eq('id', 1)
+        .single();
 
-    if (error) throw error;
+      if (fetchError) {
+        markSupabaseNetworkError(fetchError);
+        return getCachedCount();
+      }
 
-    // Save flag to localStorage
-    localStorage.setItem('portfolio_visited', now.toString());
+      const currentCount = data?.visits;
+      if (typeof currentCount !== 'number') return getCachedCount();
 
-    return newCount;
-  } catch (error) {
-    console.error('Error incrementing visitor count:', error);
-    return null;
-  }
+      const newCount = currentCount + 1;
+      const { error: updateError } = await supabase
+        .from('portfolio_stats')
+        .update({ visits: newCount })
+        .eq('id', 1);
+
+      if (updateError) {
+        markSupabaseNetworkError(updateError);
+        return currentCount;
+      }
+
+      try {
+        localStorage.setItem(VISITED_KEY, String(now));
+      } catch {
+        // Ignore storage errors
+      }
+      setCachedCount(newCount);
+      return newCount;
+    } catch (error) {
+      markSupabaseNetworkError(error);
+      return getCachedCount();
+    } finally {
+      inFlightIncrement = null;
+    }
+  })();
+
+  return inFlightIncrement;
 };

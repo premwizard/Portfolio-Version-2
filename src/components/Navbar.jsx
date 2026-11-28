@@ -7,8 +7,9 @@ const SECTION_IDS = [
   'about',
   'journey',
   'skills-carousel',
-  'projects',
   'certificates',
+  'projects',
+  'testimonials',
   'contact',
 ];
 
@@ -37,33 +38,43 @@ function pickActiveSection(ratios) {
   return bestId;
 }
 
-function updateScrollProgress(setter) {
+function updateScrollProgress(el) {
+  if (!el) return;
   const doc = document.documentElement;
   const total = doc.scrollHeight - window.innerHeight;
   const p = total > 0 ? window.scrollY / total : 0;
-  setter(Math.min(1, Math.max(0, p)));
+  const clamped = Math.min(1, Math.max(0, p));
+  el.style.transform = `scaleX(${clamped})`;
 }
 
 const Navbar = () => {
   const [activeSection, setActiveSection] = useState('home');
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const progressRef = useRef(null);
   const ratiosRef = useRef(new Map());
 
   const closeMobile = useCallback(() => setMobileOpen(false), []);
 
   useEffect(() => {
+    let rafId = null;
     const onScroll = () => {
-      updateScrollProgress(setScrollProgress);
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        updateScrollProgress(progressRef.current);
+      });
     };
-    onScroll();
+    updateScrollProgress(progressRef.current);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
     const ratios = ratiosRef.current;
-    const thresholds = Array.from({ length: 101 }, (_, i) => i / 100);
+    const thresholds = [0, 0.25, 0.5, 0.75, 1];
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -72,15 +83,20 @@ const Navbar = () => {
       setActiveSection(pickActiveSection(ratios));
     }, { threshold: thresholds });
 
-    const raf = requestAnimationFrame(() => {
+    const observeSections = () => {
       SECTION_IDS.forEach((id) => {
         const el = document.getElementById(id);
         if (el) observer.observe(el);
       });
-    });
+    };
+
+    const raf = requestAnimationFrame(observeSections);
+    // Re-observe once lazy sections mount
+    const timer = window.setTimeout(observeSections, 600);
 
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
       observer.disconnect();
       ratios.clear();
     };
@@ -98,9 +114,10 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-50 w-full">
       <div className="pointer-events-none absolute left-0 right-0 top-0 z-[1] h-0.5 w-full overflow-hidden bg-transparent">
-        <motion.div
-          className="h-full"
-          style={{ width: `${scrollProgress * 100}%`, backgroundColor: 'var(--color-primary)' }}
+        <div
+          ref={progressRef}
+          className="h-full w-full origin-left"
+          style={{ transform: 'scaleX(0)', backgroundColor: 'var(--color-primary)' }}
           aria-hidden
         />
       </div>

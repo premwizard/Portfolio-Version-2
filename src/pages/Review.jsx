@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
-import { supabase } from '../lib/supabase';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { supabase, isSupabaseReachable, markSupabaseNetworkError } from '../lib/supabase';
 
 const Review = () => {
   const navigate = useNavigate();
@@ -21,6 +22,10 @@ const Review = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!supabase || !isSupabaseReachable()) {
+      toast.error('Review submission service is currently unavailable. Please try again later.');
+      return;
+    }
     setIsSubmitting(true);
     
     try {
@@ -34,7 +39,10 @@ const Review = () => {
         status: 'pending'
       }]);
 
-      if (error) throw error;
+      if (error) {
+        markSupabaseNetworkError(error);
+        throw error;
+      }
 
       toast.success('Thank you! Your testimonial has been submitted and is pending review.');
       setFormData({ name: '', role: '', company: '', feedback: '', linkedin: '' });
@@ -42,7 +50,7 @@ const Review = () => {
         navigate('/');
       }, 3000);
     } catch (error) {
-      console.error(error);
+      markSupabaseNetworkError(error);
       toast.error(error.response?.data?.message || 'Something went wrong. Please try again later.');
     } finally {
       setIsSubmitting(false);
@@ -157,6 +165,7 @@ const Review = () => {
           </form>
         </motion.div>
       </div>
+      <ToastContainer theme="dark" position="bottom-right" />
     </div>
   );
 };

@@ -4,93 +4,125 @@ const ParticleBackground = () => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return undefined;
+
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    
-    let w = canvas.width = window.innerWidth;
-    let h = canvas.height = window.innerHeight;
-    
-    const particles = [];
-    const particleCount = 60; // Subtle density
-    
-    // Particle class defined outside useEffect to avoid linting warning
-    const Particle = function() {
-      this.x = Math.random() * w;
-      this.y = Math.random() * h;
-      // Move slowly
-      this.vx = (Math.random() - 0.5) * 0.5;
-      this.vy = (Math.random() - 0.5) * 0.5;
-      // Rose gold / warm tones - use CSS variables or fallback
-      const colors = [
-        getComputedStyle(document.documentElement).getPropertyValue('--acc').trim(),
-        getComputedStyle(document.documentElement).getPropertyValue('--acc2').trim(),
-        getComputedStyle(document.documentElement).getPropertyValue('--pt').trim(),
+    if (!canvas) return undefined;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return undefined;
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let rafId = null;
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    const getThemeColors = () => {
+      const style = getComputedStyle(document.documentElement);
+      return [
+        style.getPropertyValue('--acc').trim() || '#d4967a',
+        style.getPropertyValue('--acc2').trim() || '#c8845e',
+        style.getPropertyValue('--pt').trim() || '#b8ccd8',
       ];
-      this.color = colors[Math.floor(Math.random() * colors.length)];
-      this.size = Math.random() * 2;
-      // Varied opacity (faint)
-      this.alpha = Math.random() * 0.5 + 0.1;
-    };
-    
-    Particle.prototype.update = function() {
-      this.x += this.vx;
-      this.y += this.vy;
-      
-      // Wrap around
-      if (this.x < 0) this.x = w;
-      if (this.x > w) this.x = 0;
-      if (this.y < 0) this.y = h;
-      if (this.y > h) this.y = 0;
-    };
-    
-    Particle.prototype.draw = function() {
-      ctx.save();
-      ctx.globalAlpha = this.alpha;
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = this.color;
-      
-      // Add soft glow
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = this.color;
-      
-      ctx.fill();
-      ctx.restore();
     };
 
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle());
-    }
+    let colors = getThemeColors();
+    const particleCount = w < 768 ? 18 : 34;
+    const particles = Array.from({ length: particleCount }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      colorIndex: Math.floor(Math.random() * 3),
+      size: Math.random() * 1.8 + 0.6,
+      alpha: Math.random() * 0.45 + 0.15,
+    }));
+
+    const observer = new MutationObserver(() => {
+      colors = getThemeColors();
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     const animate = () => {
+      if (document.hidden) {
+        rafId = null;
+        return;
+      }
+
       ctx.clearRect(0, 0, w, h);
-      
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-      
-      requestAnimationFrame(animate);
-    };
-    
-    animate();
 
-    const handleResize = () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = w;
+        else if (p.x > w) p.x = 0;
+        if (p.y < 0) p.y = h;
+        else if (p.y > h) p.y = 0;
+
+        const color = colors[p.colorIndex];
+
+        // Soft outer halo without expensive shadowBlur
+        ctx.globalAlpha = p.alpha * 0.25;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp core
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalAlpha = 1;
+      rafId = requestAnimationFrame(animate);
     };
 
-    window.addEventListener('resize', handleResize);
-    
+    const startLoop = () => {
+      if (rafId === null && !document.hidden) {
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden) {
+        startLoop();
+      }
+    };
+
+    startLoop();
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     return () => {
-      window.removeEventListener('resize', handleResize);
+      observer.disconnect();
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);
 
   return (
-    <canvas 
-      ref={canvasRef} 
+    <canvas
+      ref={canvasRef}
       className="fixed top-0 left-0 w-full h-full pointer-events-none z-0"
+      aria-hidden="true"
     />
   );
 };

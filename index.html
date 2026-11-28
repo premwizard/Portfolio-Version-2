@@ -27,6 +27,16 @@
     <meta property="twitter:title" content="Portfolio | Full-Stack Developer & AI Enthusiast" />
     <meta property="twitter:description" content="Explore my portfolio showcasing expertise in full-stack development, AI/ML, cloud engineering, and UI/UX design." />
     <meta property="twitter:image" content="https://your-portfolio.vercel.app/og-image.png" />
+    <script>
+      (function() {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

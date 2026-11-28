@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
-import { supabase } from '../lib/supabase';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { supabase, isSupabaseReachable, markSupabaseNetworkError } from '../lib/supabase';
 import { getVisitorCount } from '../utils/visitorCounter';
 import { FiCheck, FiX, FiTrash2, FiSearch, FiRefreshCw } from 'react-icons/fi';
 
@@ -16,6 +17,11 @@ const AdminTestimonials = () => {
   const [visitorCount, setVisitorCount] = useState(null);
 
   const fetchTestimonials = async () => {
+    if (!supabase || !isSupabaseReachable()) {
+      setIsLoading(false);
+      toast.error('Database is currently unreachable.');
+      return;
+    }
     try {
       setIsLoading(true);
       const { data, error } = await supabase
@@ -23,16 +29,19 @@ const AdminTestimonials = () => {
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
-      setTestimonials(data);
+      if (error) {
+        markSupabaseNetworkError(error);
+        throw error;
+      }
+      setTestimonials(Array.isArray(data) ? data : []);
 
       const visits = await getVisitorCount();
       if (visits !== null) {
         setVisitorCount(visits);
       }
     } catch (error) {
+      markSupabaseNetworkError(error);
       toast.error('Failed to load testimonials');
-      console.error(error);
     } finally {
       setIsLoading(false);
     }
@@ -245,6 +254,7 @@ const AdminTestimonials = () => {
           </div>
         )}
       </div>
+      <ToastContainer theme="dark" position="bottom-right" />
     </div>
   );
 };

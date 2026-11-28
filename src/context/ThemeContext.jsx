@@ -2,33 +2,34 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext();
 
-export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState('dark');
-  const [mounted, setMounted] = useState(false);
+const getInitialTheme = () => {
+  try {
+    const saved = localStorage.getItem('theme');
+    return saved === 'light' || saved === 'dark' ? saved : 'dark';
+  } catch {
+    return 'dark';
+  }
+};
 
-  // Initialize theme from localStorage on mount
+export const ThemeProvider = ({ children }) => {
+  const [theme, setTheme] = useState(getInitialTheme);
+
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    setTimeout(() => {
-      setTheme(savedTheme);
-      document.documentElement.setAttribute('data-theme', savedTheme);
-      setMounted(true);
-    }, 0);
-  }, []);
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   const toggleTheme = () => {
     setTheme((prevTheme) => {
       const newTheme = prevTheme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', newTheme);
+      try {
+        localStorage.setItem('theme', newTheme);
+      } catch {
+        // Ignore storage errors
+      }
       document.documentElement.setAttribute('data-theme', newTheme);
       return newTheme;
     });
   };
-
-  // Prevent flash of unstyled content on load
-  if (!mounted) {
-    return <>{children}</>;
-  }
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
