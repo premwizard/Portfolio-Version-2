@@ -64,9 +64,10 @@ I’m particularly interested in building systems using LLMs, RAG, and modern fu
                 src="/images/my-profile-img.jpg"
                 alt="Profile picture"
                 className="h-full w-full object-cover object-top rounded-2xl shadow-lg transition-all duration-500 group-hover:brightness-110"
-                width={413}
-                height={531}
+                width={796}
+                height={1024}
                 loading="lazy"
+                decoding="async"
               />
             </div>
             

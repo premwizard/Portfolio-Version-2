@@ -5,6 +5,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 const experienceData = [
   {
     id: 1,
+    title: 'AI Engineer',
+    organization: 'Nano Nino Inc',
+    duration: 'Aug 2026 – Present',
+    description: 'Currently working on the Courserev.ai product, building an AI Voice Concierge powered by LLMs, Telnyx, RAG, MCP, and AI agents for intelligent, real-time conversational voice workflows.',
+    isCurrent: true,
+  },
+  {
+    id: 2,
     title: 'AI Engineer Intern',
     organization: 'ECLearnix Edtech Private Limited',
     duration: 'Apr 2026 – July 2026',
@@ -12,7 +20,7 @@ const experienceData = [
     isCurrent: false,
   },
   {
-    id: 2,
+    id: 3,
     title: 'Web Development Intern (Online)',
     organization: 'Zidio Development',
     duration: 'Mar 2026 – May 2026',
@@ -20,14 +28,14 @@ const experienceData = [
     isCurrent: false,
   },
   {
-    id: 3,
+    id: 4,
     title: 'Full Stack Python Developer Intern',
     organization: 'Code Infinite Technology, Coimbatore',
     duration: 'Jun 2025',
     description: 'Worked on end-to-end web application development using Python, Django, SQL, and modern frontend technologies. Gained hands-on experience in building scalable and user-focused applications.',
   },
   {
-    id: 4,
+    id: 5,
     title: 'Machine Learning Intern',
     organization: 'EMGLITZ Technologies, Coimbatore',
     duration: 'Dec 2024 – Jan 2025',

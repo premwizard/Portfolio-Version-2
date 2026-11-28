@@ -20,7 +20,6 @@ const Contact = React.lazy(() => import('./components/Contact'));
 const ParticleBackground = React.lazy(() => import('./components/ParticleBackground'));
 const ThreeLightning = React.lazy(() => import('./components/effects/ThreeLightning'));
 const AudioToggle = React.lazy(() => import('./components/AudioToggle'));
-const CustomCursor = React.lazy(() => import('./components/CustomCursor'));
 
 // Pages
 const Review = React.lazy(() => import('./pages/Review'));
@@ -146,7 +145,6 @@ function App() {
     >
       {effectsReady && (
         <Suspense fallback={null}>
-          <CustomCursor />
           <ParticleBackground />
           <ThreeLightning />
           <AudioToggle />

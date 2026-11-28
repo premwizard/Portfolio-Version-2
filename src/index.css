@@ -66,13 +66,6 @@
     scroll-behavior: smooth;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    html.custom-cursor-on,
-    html.custom-cursor-on * {
-      cursor: none !important;
-    }
-  }
-
   body {
     @apply bg-background font-sans antialiased overflow-x-hidden;
     margin: 0;
@@ -162,25 +155,4 @@
   z-index: 50;
   opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* Rose Gold Sparkle Burst (custom cursor trail) */
-.spark {
-  position: fixed;
-  z-index: 10001;
-  pointer-events: none;
-  border-radius: 50%;
-  box-shadow: 0 0 10px 4px rgba(252, 232, 224, 0.35);
-  animation: sparkle-out 0.7s ease-out forwards;
-}
-
-@keyframes sparkle-out {
-  0% {
-    transform: scale(1) translate(0, 0);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(0) translate(var(--tx), var(--ty));
-    opacity: 0;
-  }
 }
