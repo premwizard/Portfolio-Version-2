@@ -33,13 +33,13 @@ const ParticleNetwork = () => {
     let isVisible = true;
 
     let isLightMode = document.documentElement.getAttribute('data-theme') === 'light';
-    let bloomSprite = createGlowSprite(isLightMode ? '217, 119, 6' : '255, 160, 100');
+    let bloomSprite = createGlowSprite(isLightMode ? '181, 98, 42' : '212, 150, 122');
 
     const themeObserver = new MutationObserver(() => {
       const nextLight = document.documentElement.getAttribute('data-theme') === 'light';
       if (nextLight !== isLightMode) {
         isLightMode = nextLight;
-        bloomSprite = createGlowSprite(isLightMode ? '217, 119, 6' : '255, 160, 100');
+        bloomSprite = createGlowSprite(isLightMode ? '181, 98, 42' : '212, 150, 122');
       }
     });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -107,11 +107,11 @@ const ParticleNetwork = () => {
       time += 0.01;
       ctx.clearRect(0, 0, width, height);
 
-      const cLines = isLightMode ? '217, 119, 6' : '255, 160, 100';
-      const cMouse = isLightMode ? '234, 88, 12' : '255, 180, 120';
-      const cCore = isLightMode ? '194, 65, 12' : '255, 230, 200';
-      const cMicro = isLightMode ? '217, 119, 6' : '255, 210, 150';
-      const opMult = isLightMode ? 1.5 : 1;
+      const cLines = isLightMode ? '181, 98, 42' : '212, 150, 122';
+      const cMouse = isLightMode ? '154, 82, 53' : '200, 132, 94';
+      const cCore = isLightMode ? '154, 82, 53' : '240, 236, 232';
+      const cMicro = isLightMode ? '181, 98, 42' : '212, 150, 122';
+      const opMult = isLightMode ? 1.35 : 1;
 
       ctx.lineWidth = isLightMode ? 1.2 : 0.8;
 
@@ -254,12 +254,12 @@ const GlowingOrbs = ({ isLightMode }) => {
   return (
     <>
       {isLightMode && (
-        <div className="absolute inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_center,_#fcebd7_0%,_transparent_75%)] opacity-80" />
+        <div className="absolute inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_center,_var(--surf2)_0%,_transparent_75%)] opacity-80" />
       )}
 
       <div className="absolute inset-0 pointer-events-none z-0">
         <motion.div
-          className={`absolute w-[420px] h-[420px] rounded-full blur-[110px] transition-colors duration-700 ${isLightMode ? 'bg-[#D97706]/20' : 'bg-[var(--acc)]/30'}`}
+          className="absolute w-[420px] h-[420px] rounded-full blur-[110px] transition-colors duration-700 bg-[var(--acc)]/25"
           animate={{
             x: [0, 80, -40, 0],
             y: [0, -60, 50, 0],
@@ -269,7 +269,7 @@ const GlowingOrbs = ({ isLightMode }) => {
           style={{ top: '-10%', left: '5%', willChange: 'transform' }}
         />
         <motion.div
-          className={`absolute w-[380px] h-[380px] rounded-full blur-[100px] transition-colors duration-700 ${isLightMode ? 'bg-[#EA580C]/15' : 'bg-[var(--acc2)]/25'}`}
+          className="absolute w-[380px] h-[380px] rounded-full blur-[100px] transition-colors duration-700 bg-[var(--acc2)]/20"
           animate={{
             x: [0, -70, 60, 0],
             y: [0, 50, -40, 0],

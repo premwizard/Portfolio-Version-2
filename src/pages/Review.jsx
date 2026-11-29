@@ -58,16 +58,15 @@ const Review = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background text-platinum flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--tx)] flex items-center justify-center p-4">
       <div className="absolute inset-0 z-0">
         <div className="noise-bg"></div>
       </div>
-      
+
       <div className="relative z-10 w-full max-w-3xl">
-        <button 
+        <button
           onClick={() => navigate('/')}
-          className="mb-8 px-4 py-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors text-sm font-medium"
-          style={{ color: 'var(--acc)' }}
+          className="mb-8 px-4 py-2 rounded-lg bg-[var(--surf)] border border-[var(--border2)] hover:bg-[var(--surf2)] transition-colors text-sm font-medium text-[var(--acc)]"
         >
           ← Back to Portfolio
         </button>
@@ -76,89 +75,88 @@ const Review = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="p-8 md:p-12 rounded-3xl border border-white/10 backdrop-blur-md bg-white/5 shadow-2xl"
+          className="p-8 md:p-12 rounded-3xl border border-[var(--border2)] backdrop-blur-md bg-[var(--surf)]/90 shadow-2xl"
         >
           <div className="text-center mb-10">
-            <h1 className="text-3xl md:text-4xl font-bold mb-3" style={{ color: 'var(--acc)' }}>Share Your Experience</h1>
-            <p className="opacity-70 text-sm md:text-base">Your feedback means the world to me and helps others know what to expect.</p>
+            <h1 className="text-3xl md:text-4xl font-bold mb-3 text-[var(--acc)]">Share Your Experience</h1>
+            <p className="text-[var(--txs)] text-sm md:text-base">Your feedback means the world to me and helps others know what to expect.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label htmlFor="name" className="text-sm font-medium opacity-80">Name *</label>
-                <input 
-                  type="text" 
-                  id="name" 
-                  name="name" 
+                <label htmlFor="name" className="text-sm font-medium text-[var(--txs)]">Name *</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Rahul Sharma" 
-                  className="w-full px-4 py-3 rounded-lg bg-black/20 border border-white/10 focus:border-[#d4967a] focus:outline-none focus:ring-1 focus:ring-[#d4967a] transition-colors placeholder-white/20"
+                  placeholder="Rahul Sharma"
+                  className="w-full px-4 py-3 rounded-lg bg-[var(--bg)]/60 border border-[var(--border2)] focus:border-[var(--acc)] focus:outline-none focus:ring-1 focus:ring-[var(--acc)] transition-colors"
                 />
               </div>
               <div className="space-y-2">
-                <label htmlFor="role" className="text-sm font-medium opacity-80">Role/Designation *</label>
-                <input 
-                  type="text" 
-                  id="role" 
-                  name="role" 
+                <label htmlFor="role" className="text-sm font-medium text-[var(--txs)]">Role/Designation *</label>
+                <input
+                  type="text"
+                  id="role"
+                  name="role"
                   required
                   value={formData.role}
                   onChange={handleChange}
-                  placeholder="Senior Frontend Developer" 
-                  className="w-full px-4 py-3 rounded-lg bg-black/20 border border-white/10 focus:border-[#d4967a] focus:outline-none focus:ring-1 focus:ring-[#d4967a] transition-colors placeholder-white/20"
+                  placeholder="Senior Frontend Developer"
+                  className="w-full px-4 py-3 rounded-lg bg-[var(--bg)]/60 border border-[var(--border2)] focus:border-[var(--acc)] focus:outline-none focus:ring-1 focus:ring-[var(--acc)] transition-colors"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label htmlFor="company" className="text-sm font-medium opacity-80">Company/Organization (optional)</label>
-                <input 
-                  type="text" 
-                  id="company" 
-                  name="company" 
+                <label htmlFor="company" className="text-sm font-medium text-[var(--txs)]">Company/Organization (optional)</label>
+                <input
+                  type="text"
+                  id="company"
+                  name="company"
                   value={formData.company}
                   onChange={handleChange}
-                  placeholder="Google" 
-                  className="w-full px-4 py-3 rounded-lg bg-black/20 border border-white/10 focus:border-[#d4967a] focus:outline-none focus:ring-1 focus:ring-[#d4967a] transition-colors placeholder-white/20"
+                  placeholder="Google"
+                  className="w-full px-4 py-3 rounded-lg bg-[var(--bg)]/60 border border-[var(--border2)] focus:border-[var(--acc)] focus:outline-none focus:ring-1 focus:ring-[var(--acc)] transition-colors"
                 />
               </div>
               <div className="space-y-2">
-                <label htmlFor="linkedin" className="text-sm font-medium opacity-80">LinkedIn/Profile Link (optional)</label>
-                <input 
-                  type="text" 
-                  id="linkedin" 
-                  name="linkedin" 
+                <label htmlFor="linkedin" className="text-sm font-medium text-[var(--txs)]">LinkedIn/Profile Link (optional)</label>
+                <input
+                  type="text"
+                  id="linkedin"
+                  name="linkedin"
                   value={formData.linkedin}
                   onChange={handleChange}
-                  placeholder="linkedin.com/in/yourname" 
-                  className="w-full px-4 py-3 rounded-lg bg-black/20 border border-white/10 focus:border-[#d4967a] focus:outline-none focus:ring-1 focus:ring-[#d4967a] transition-colors placeholder-white/20"
+                  placeholder="linkedin.com/in/yourname"
+                  className="w-full px-4 py-3 rounded-lg bg-[var(--bg)]/60 border border-[var(--border2)] focus:border-[var(--acc)] focus:outline-none focus:ring-1 focus:ring-[var(--acc)] transition-colors"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="feedback" className="text-sm font-medium opacity-80">Feedback/Testimonial *</label>
-              <textarea 
-                id="feedback" 
-                name="feedback" 
+              <label htmlFor="feedback" className="text-sm font-medium text-[var(--txs)]">Feedback/Testimonial *</label>
+              <textarea
+                id="feedback"
+                name="feedback"
                 required
                 rows="4"
                 value={formData.feedback}
                 onChange={handleChange}
-                placeholder="Share your experience (2-5 sentences)..." 
-                className="w-full px-4 py-3 rounded-lg bg-black/20 border border-white/10 focus:border-[#d4967a] focus:outline-none focus:ring-1 focus:ring-[#d4967a] transition-colors placeholder-white/20 resize-y"
+                placeholder="Share your experience (2-5 sentences)..."
+                className="w-full px-4 py-3 rounded-lg bg-[var(--bg)]/60 border border-[var(--border2)] focus:border-[var(--acc)] focus:outline-none focus:ring-1 focus:ring-[var(--acc)] transition-colors resize-y"
               ></textarea>
             </div>
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={isSubmitting}
-              className="w-full py-4 rounded-lg font-bold text-[#080507] transition-all hover:scale-[1.02] disabled:opacity-70 disabled:hover:scale-100 mt-6"
-              style={{ backgroundColor: 'var(--acc)' }}
+              className="w-full py-4 rounded-lg font-bold bg-[var(--acc)] text-[var(--tx-on-acc)] transition-all hover:scale-[1.02] disabled:opacity-70 disabled:hover:scale-100 mt-6"
             >
               {isSubmitting ? 'Submitting...' : 'Submit Review'}
             </button>

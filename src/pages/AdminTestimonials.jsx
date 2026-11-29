@@ -105,7 +105,7 @@ const AdminTestimonials = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background text-platinum p-4 md:p-8 relative">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--tx)] p-4 md:p-8 relative">
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="noise-bg"></div>
       </div>
@@ -114,19 +114,18 @@ const AdminTestimonials = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
           <div>
-            <button 
+            <button
               onClick={() => navigate('/')}
-              className="mb-4 text-sm font-medium hover:underline flex items-center gap-2"
-              style={{ color: 'var(--acc)' }}
+              className="mb-4 text-sm font-medium hover:underline flex items-center gap-2 text-[var(--acc)]"
             >
               ← Back to Portfolio
             </button>
-            <h1 className="text-3xl md:text-4xl font-bold" style={{ color: 'var(--acc)' }}>Testimonial Admin</h1>
-            <p className="opacity-70 mt-2">Manage your portfolio reviews</p>
+            <h1 className="text-3xl md:text-4xl font-bold text-[var(--acc)]">Testimonial Admin</h1>
+            <p className="text-[var(--txs)] mt-2">Manage your portfolio reviews</p>
           </div>
-          <button 
+          <button
             onClick={fetchTestimonials}
-            className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors w-fit"
+            className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[var(--surf)] border border-[var(--border2)] hover:bg-[var(--surf2)] transition-colors w-fit"
           >
             <FiRefreshCw className={isLoading ? "animate-spin" : ""} /> Refresh
           </button>
@@ -135,28 +134,27 @@ const AdminTestimonials = () => {
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
           {[
-            { label: 'Total Visits', value: visitorCount !== null ? visitorCount : '-', color: 'text-purple-400' },
-            { label: 'Reviews', value: stats.total, color: 'text-blue-400' },
-            { label: 'Pending', value: stats.pending, color: 'text-yellow-400' },
-            { label: 'Approved', value: stats.approved, color: 'text-green-400' },
-            { label: 'Rejected', value: stats.rejected, color: 'text-red-400' },
+            { label: 'Total Visits', value: visitorCount !== null ? visitorCount : '-', color: 'text-[var(--acc)]' },
+            { label: 'Reviews', value: stats.total, color: 'text-[var(--pt)]' },
+            { label: 'Pending', value: stats.pending, color: 'text-amber-500' },
+            { label: 'Approved', value: stats.approved, color: 'text-emerald-500' },
+            { label: 'Rejected', value: stats.rejected, color: 'text-rose-500' },
           ].map(stat => (
-            <div key={stat.label} className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <p className="text-sm opacity-70 mb-1">{stat.label}</p>
+            <div key={stat.label} className="p-6 rounded-2xl bg-[var(--surf)] border border-[var(--border2)] backdrop-blur-sm">
+              <p className="text-sm text-[var(--txs)] mb-1">{stat.label}</p>
               <p className={`text-3xl font-bold ${stat.color}`}>{stat.value}</p>
             </div>
           ))}
         </div>
 
         {/* Filters and Tabs */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-8 bg-white/5 p-2 rounded-xl border border-white/10 backdrop-blur-sm">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-8 bg-[var(--surf)] p-2 rounded-xl border border-[var(--border2)] backdrop-blur-sm">
           <div className="flex w-full md:w-auto overflow-x-auto gap-2">
             {['pending', 'approved', 'rejected', 'all'].map(tab => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-6 py-2 rounded-lg capitalize whitespace-nowrap transition-all ${activeTab === tab ? 'bg-white/10 shadow-sm' : 'hover:bg-white/5 opacity-70 hover:opacity-100'}`}
-                style={{ color: activeTab === tab ? 'var(--acc)' : 'inherit' }}
+                className={`px-6 py-2 rounded-lg capitalize whitespace-nowrap transition-all ${activeTab === tab ? 'bg-[var(--surf2)] text-[var(--acc)] shadow-sm font-medium' : 'hover:bg-[var(--surf2)]/60 text-[var(--txs)] hover:text-[var(--tx)]'}`}
               >
                 {tab}
               </button>
@@ -165,19 +163,19 @@ const AdminTestimonials = () => {
 
           <div className="flex items-center gap-4 w-full md:w-auto">
             <div className="relative w-full md:w-64">
-              <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
-              <input 
-                type="text" 
+              <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--txm)]" />
+              <input
+                type="text"
                 placeholder="Search by name..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-black/20 border border-white/10 rounded-lg focus:outline-none focus:border-[#d4967a] text-sm"
+                className="w-full pl-10 pr-4 py-2 bg-[var(--bg)]/60 border border-[var(--border2)] rounded-lg focus:outline-none focus:border-[var(--acc)] text-sm"
               />
             </div>
-            <select 
+            <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-[#d4967a]"
+              className="bg-[var(--bg)]/60 border border-[var(--border2)] rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-[var(--acc)]"
             >
               <option value="newest">Newest</option>
               <option value="oldest">Oldest</option>
@@ -191,59 +189,59 @@ const AdminTestimonials = () => {
             <div className="w-10 h-10 border-4 border-[var(--acc)] border-t-transparent rounded-full animate-spin"></div>
           </div>
         ) : filteredTestimonials.length === 0 ? (
-          <div className="text-center py-20 opacity-50 bg-white/5 rounded-2xl border border-white/10">
+          <div className="text-center py-20 text-[var(--txm)] bg-[var(--surf)] rounded-2xl border border-[var(--border2)]">
             <p>No testimonials found in this category.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <AnimatePresence>
               {filteredTestimonials.map(t => (
-                <motion.div 
+                <motion.div
                   key={t.id}
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col h-full"
+                  className="p-6 rounded-2xl bg-[var(--surf)] border border-[var(--border2)] backdrop-blur-sm flex flex-col h-full"
                 >
                   <div className="flex justify-between items-start mb-4">
                     <div>
-                      <h3 className="font-bold text-lg" style={{ color: 'var(--pt)' }}>{t.name}</h3>
-                      <p className="text-sm opacity-70">{t.role} {t.company && `• ${t.company}`}</p>
-                      <p className="text-xs opacity-50 mt-1">{new Date(t.createdAt).toLocaleDateString()}</p>
+                      <h3 className="font-bold text-lg text-[var(--tx)]">{t.name}</h3>
+                      <p className="text-sm text-[var(--txs)]">{t.role} {t.company && `• ${t.company}`}</p>
+                      <p className="text-xs text-[var(--txm)] mt-1">{new Date(t.createdAt).toLocaleDateString()}</p>
                     </div>
                     <span className={`text-xs px-3 py-1 rounded-full uppercase font-bold tracking-wider
-                      ${t.status === 'approved' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 
-                        t.status === 'rejected' ? 'bg-red-500/10 text-red-400 border border-red-500/20' : 
-                        'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20'}`}
+                      ${t.status === 'approved' ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' :
+                        t.status === 'rejected' ? 'bg-rose-500/10 text-rose-500 border border-rose-500/20' :
+                        'bg-amber-500/10 text-amber-500 border border-amber-500/20'}`}
                     >
                       {t.status}
                     </span>
                   </div>
 
-                  <p className="italic opacity-90 flex-grow mb-6 text-sm leading-relaxed">
+                  <p className="italic text-[var(--txs)] flex-grow mb-6 text-sm leading-relaxed">
                     "{t.feedback}"
                   </p>
 
-                  <div className="flex gap-2 mt-auto pt-4 border-t border-white/5">
+                  <div className="flex gap-2 mt-auto pt-4 border-t border-[var(--border)]">
                     {t.status !== 'approved' && (
-                      <button 
+                      <button
                         onClick={() => handleStatusChange(t.id, 'approved')}
-                        className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 transition-colors text-sm font-medium border border-green-500/20"
+                        className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition-colors text-sm font-medium border border-emerald-500/20"
                       >
                         <FiCheck /> Approve
                       </button>
                     )}
                     {t.status !== 'rejected' && (
-                      <button 
+                      <button
                         onClick={() => handleStatusChange(t.id, 'rejected')}
-                        className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors text-sm font-medium border border-red-500/20"
+                        className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition-colors text-sm font-medium border border-rose-500/20"
                       >
                         <FiX /> Reject
                       </button>
                     )}
-                    <button 
+                    <button
                       onClick={() => handleDelete(t.id)}
-                      className="w-12 flex items-center justify-center py-2 rounded-lg bg-white/5 text-gray-400 hover:bg-red-500/20 hover:text-red-400 transition-colors border border-white/10 hover:border-red-500/20"
+                      className="w-12 flex items-center justify-center py-2 rounded-lg bg-[var(--surf2)] text-[var(--txm)] hover:bg-rose-500/20 hover:text-rose-500 transition-colors border border-[var(--border)] hover:border-rose-500/20"
                     >
                       <FiTrash2 />
                     </button>

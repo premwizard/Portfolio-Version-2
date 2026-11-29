@@ -65,7 +65,7 @@ const Portfolio = ({ visitorCount }) => (
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="mt-6 inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[var(--acc)]/5 border border-[var(--acc)]/20 shadow-[0_0_15px_rgba(212,150,122,0.1)] text-[var(--acc)] backdrop-blur-sm"
+                className="mt-6 inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[var(--acc)]/5 border border-[var(--acc)]/25 shadow-[0_0_15px_var(--border)] text-[var(--acc)] backdrop-blur-sm"
               >
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--acc)] opacity-75"></span>
@@ -79,21 +79,21 @@ const Portfolio = ({ visitorCount }) => (
           </div>
 
           <div className="flex items-center gap-3">
-            <a href="https://github.com/premwizard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--surf)] to-[var(--bg)] border border-[var(--acc)]/20 shadow-[0_2px_12px_rgba(0,0,0,0.3)] hover:shadow-[0_0_18px_rgba(255,182,193,0.35)] hover:border-[var(--acc)]/60 transition-all duration-300">
-              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[var(--acc)] opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-300 shadow-[0_0_6px_rgba(255,182,193,0.8)]" />
-              <FaGithub size={20} className="text-[var(--acc)]/60 group-hover:text-[var(--acc)] transition-colors duration-300" />
+            <a href="https://github.com/premwizard" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--surf)] to-[var(--bg)] border border-[var(--acc)]/20 shadow-[0_2px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_0_18px_var(--border2)] hover:border-[var(--acc)]/60 transition-all duration-300">
+              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[var(--acc)] opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-300 shadow-[0_0_6px_var(--acc)]" />
+              <FaGithub size={20} className="text-[var(--acc)]/70 group-hover:text-[var(--acc)] transition-colors duration-300" />
             </a>
-            <a href="https://www.linkedin.com/in/m-prem/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--surf)] to-[var(--bg)] border border-[var(--acc)]/20 shadow-[0_2px_12px_rgba(0,0,0,0.3)] hover:shadow-[0_0_18px_rgba(255,182,193,0.35)] hover:border-[var(--acc)]/60 transition-all duration-300">
-              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[var(--acc)] opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-300 shadow-[0_0_6px_rgba(255,182,193,0.8)]" />
-              <FaLinkedinIn size={20} className="text-[var(--acc)]/60 group-hover:text-[var(--acc)] transition-colors duration-300" />
+            <a href="https://www.linkedin.com/in/m-prem/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--surf)] to-[var(--bg)] border border-[var(--acc)]/20 shadow-[0_2px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_0_18px_var(--border2)] hover:border-[var(--acc)]/60 transition-all duration-300">
+              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[var(--acc)] opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-300 shadow-[0_0_6px_var(--acc)]" />
+              <FaLinkedinIn size={20} className="text-[var(--acc)]/70 group-hover:text-[var(--acc)] transition-colors duration-300" />
             </a>
-            <a href="https://x.com/MPrem2222" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--surf)] to-[var(--bg)] border border-[var(--acc)]/20 shadow-[0_2px_12px_rgba(0,0,0,0.3)] hover:shadow-[0_0_18px_rgba(255,182,193,0.35)] hover:border-[var(--acc)]/60 transition-all duration-300">
-              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[var(--acc)] opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-300 shadow-[0_0_6px_rgba(255,182,193,0.8)]" />
-              <FaXTwitter size={20} className="text-[var(--acc)]/60 group-hover:text-[var(--acc)] transition-colors duration-300" />
+            <a href="https://x.com/MPrem2222" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--surf)] to-[var(--bg)] border border-[var(--acc)]/20 shadow-[0_2px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_0_18px_var(--border2)] hover:border-[var(--acc)]/60 transition-all duration-300">
+              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[var(--acc)] opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-300 shadow-[0_0_6px_var(--acc)]" />
+              <FaXTwitter size={20} className="text-[var(--acc)]/70 group-hover:text-[var(--acc)] transition-colors duration-300" />
             </a>
-            <a href="https://www.youtube.com/@InfinityAILabs-c7b" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--surf)] to-[var(--bg)] border border-[var(--acc)]/20 shadow-[0_2px_12px_rgba(0,0,0,0.3)] hover:shadow-[0_0_18px_rgba(255,182,193,0.35)] hover:border-[var(--acc)]/60 transition-all duration-300">
-              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[var(--acc)] opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-300 shadow-[0_0_6px_rgba(255,182,193,0.8)]" />
-              <FaYoutube size={20} className="text-[var(--acc)]/60 group-hover:text-[var(--acc)] transition-colors duration-300" />
+            <a href="https://www.youtube.com/@InfinityAILabs-c7b" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--surf)] to-[var(--bg)] border border-[var(--acc)]/20 shadow-[0_2px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_0_18px_var(--border2)] hover:border-[var(--acc)]/60 transition-all duration-300">
+              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[var(--acc)] opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-300 shadow-[0_0_6px_var(--acc)]" />
+              <FaYoutube size={20} className="text-[var(--acc)]/70 group-hover:text-[var(--acc)] transition-colors duration-300" />
             </a>
           </div>
         </div>
@@ -139,10 +139,7 @@ function App() {
   }, []);
 
   return (
-    <div
-      className="min-h-screen bg-background text-platinum relative selection:bg-primary/30 transition-colors duration-300"
-      style={{ selectionBackgroundColor: 'var(--color-primary)', selectionColor: '#b8ccd8' }}
-    >
+    <div className="min-h-screen bg-background text-pearl relative selection:bg-primary/30 selection:text-pearl transition-colors duration-300">
       {effectsReady && (
         <Suspense fallback={null}>
           <ParticleBackground />

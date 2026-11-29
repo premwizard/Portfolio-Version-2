@@ -181,11 +181,11 @@ const Contact = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-3xl md:text-5xl font-bold mb-4"
+            className="text-3xl md:text-5xl font-bold mb-4 text-[var(--tx)]"
           >
             Get in <span className="text-primary italic font-serif text-glow">Touch</span>
           </motion.h2>
-          <p className="text-platinum/60 max-w-2xl mx-auto leading-relaxed text-sm md:text-base">
+          <p className="text-[var(--txs)] max-w-2xl mx-auto leading-relaxed text-sm md:text-base">
             Experience a terminal-inspired contact flow for instant context, quick replies, and seamless email delivery.
           </p>
         </div>
@@ -194,29 +194,29 @@ const Contact = () => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="glass-card relative overflow-hidden border border-platinum/10 bg-[var(--surf)]/95"
+          className="glass-card relative overflow-hidden rounded-[28px] border border-[var(--border2)] bg-[var(--surf)]/95"
         >
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
-          <div className="flex items-center justify-between px-5 py-4 border-b border-platinum/10 backdrop-blur-xl">
-          
+          <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)] backdrop-blur-xl">
+
             <div className="flex items-center gap-2">
             </div>
-            <div className="flex items-center gap-3 text-sm md:text-base text-platinum/70">
-              <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="flex items-center gap-3 text-sm md:text-base text-[var(--txs)]">
+              <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[var(--acc)] animate-pulse" />
               <span className="uppercase tracking-[0.35em]">{renderStatusBadge()}</span>
             </div>
           </div>
 
           <div className="px-6 py-6 md:px-8 md:py-8">
-            <div className="mb-6 flex flex-wrap items-center gap-3 text-sm text-platinum/60">
+            <div className="mb-6 flex flex-wrap items-center gap-3 text-sm text-[var(--txm)]">
               {progressDots.map((dot, index) => (
                 <div key={index} className="flex items-center gap-2">
                   <span
                     className={`h-2.5 w-2.5 rounded-full transition-all ${
-                      dot.completed ? 'bg-primary' : dot.active ? 'bg-platinum' : 'bg-platinum/10'
+                      dot.completed ? 'bg-primary' : dot.active ? 'bg-[var(--tx)]' : 'bg-[var(--border2)]'
                     }`}
                   />
-                  <span className={`whitespace-nowrap ${dot.active ? 'text-platinum' : 'text-platinum/50'}`}>
+                  <span className={`whitespace-nowrap ${dot.active ? 'text-[var(--tx)] font-medium' : 'text-[var(--txm)]'}`}>
                     {dot.label}
                   </span>
                 </div>
@@ -235,8 +235,8 @@ const Contact = () => {
                   <div
                     className={`rounded-3xl border px-4 py-3 text-sm leading-relaxed shadow-sm ${
                       item.from === 'bot'
-                        ? 'bg-platinum/5 border-primary/15 text-platinum'
-                        : 'bg-primary/10 border-primary/20 text-platinum'
+                        ? 'bg-[var(--surf2)]/80 border-[var(--border)] text-[var(--tx)]'
+                        : 'bg-primary/15 border-primary/30 text-[var(--tx)]'
                     }`}
                   >
                     {item.text}
@@ -253,7 +253,7 @@ const Contact = () => {
                       key={reply}
                       type="button"
                       onClick={() => handleQuickReply(reply)}
-                      className="rounded-2xl border border-platinum/10 bg-platinum/5 px-4 py-3 text-left text-sm text-platinum/80 transition hover:border-primary/40 hover:bg-primary/10 hover:text-platinum"
+                      className="rounded-2xl border border-[var(--border)] bg-[var(--surf2)]/60 px-4 py-3 text-left text-sm text-[var(--txs)] transition hover:border-primary/40 hover:bg-primary/10 hover:text-[var(--tx)]"
                     >
                       {reply}
                     </button>
@@ -262,8 +262,8 @@ const Contact = () => {
               ) : null}
 
               {!isComplete ? (
-                <div className="w-full rounded-3xl border border-platinum/10 bg-[var(--surf)]/90 p-4 shadow-[inset_0_0_30px_rgba(0,0,0,0.25)]">
-                  <label className="mb-2 block text-xs uppercase tracking-[0.35em] text-platinum/50">
+                <div className="w-full rounded-3xl border border-[var(--border)] bg-[var(--surf2)]/70 p-4 shadow-[inset_0_0_30px_rgba(0,0,0,0.08)]">
+                  <label className="mb-2 block text-xs uppercase tracking-[0.35em] text-[var(--txm)]">
                     {currentStep?.label}
                   </label>
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -277,7 +277,7 @@ const Contact = () => {
                           submitCurrentStep();
                         }
                       }}
-                      className="flex-1 rounded-2xl border border-platinum/10 bg-transparent px-4 py-3 text-platinum outline-none transition focus:border-primary/40 focus:ring-1 focus:ring-primary/20"
+                      className="flex-1 rounded-2xl border border-[var(--border2)] bg-[var(--bg)]/60 px-4 py-3 text-[var(--tx)] outline-none transition focus:border-primary/60 focus:ring-1 focus:ring-primary/30"
                       placeholder={currentStep?.placeholder || 'Type your answer…'}
                       disabled={status === 'sending'}
                     />
@@ -285,35 +285,35 @@ const Contact = () => {
                       type="button"
                       onClick={submitCurrentStep}
                       disabled={status === 'sending'}
-                      className="inline-flex items-center justify-center whitespace-nowrap rounded-2xl bg-gradient-to-r from-primary to-warm px-5 py-3 text-sm font-semibold text-background transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex items-center justify-center whitespace-nowrap rounded-2xl bg-gradient-to-r from-primary to-warm px-5 py-3 text-sm font-semibold text-[var(--tx-on-acc)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Next
                     </button>
                   </div>
-                  <div className="mt-3 h-4 text-xs text-rose-200 min-h-[1rem]">{error || 'Use the quick replies for a faster start.'}</div>
+                  <div className="mt-3 h-4 text-xs text-[var(--acc)] min-h-[1rem]">{error || 'Use the quick replies for a faster start.'}</div>
                 </div>
               ) : (
-                <div className="rounded-3xl border border-platinum/10 bg-[#050403]/90 p-6 text-sm text-platinum/80">
-                  <div className="mb-4 text-platinum font-medium">Conversation summary</div>
+                <div className="rounded-3xl border border-[var(--border)] bg-[var(--surf2)]/80 p-6 text-sm text-[var(--txs)]">
+                  <div className="mb-4 text-[var(--tx)] font-medium">Conversation summary</div>
                   <div className="space-y-3">
-                    <div className="rounded-2xl border border-platinum/10 bg-platinum/5 p-4">
-                      <p className="text-platinum/80 text-sm">Name</p>
-                      <p className="mt-1 font-medium text-platinum">{responses.name}</p>
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/50 p-4">
+                      <p className="text-[var(--txm)] text-sm">Name</p>
+                      <p className="mt-1 font-medium text-[var(--tx)]">{responses.name}</p>
                     </div>
-                    <div className="rounded-2xl border border-platinum/10 bg-platinum/5 p-4">
-                      <p className="text-platinum/80 text-sm">Email</p>
-                      <p className="mt-1 font-medium text-platinum">{responses.email}</p>
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/50 p-4">
+                      <p className="text-[var(--txm)] text-sm">Email</p>
+                      <p className="mt-1 font-medium text-[var(--tx)]">{responses.email}</p>
                     </div>
-                    <div className="rounded-2xl border border-platinum/10 bg-platinum/5 p-4">
-                      <p className="text-platinum/80 text-sm">Reason</p>
-                      <p className="mt-1 font-medium text-platinum">{responses.reason}</p>
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/50 p-4">
+                      <p className="text-[var(--txm)] text-sm">Reason</p>
+                      <p className="mt-1 font-medium text-[var(--tx)]">{responses.reason}</p>
                     </div>
-                    <div className="rounded-2xl border border-platinum/10 bg-platinum/5 p-4">
-                      <p className="text-platinum/80 text-sm">Message</p>
-                      <p className="mt-1 font-medium text-platinum">{responses.message}</p>
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/50 p-4">
+                      <p className="text-[var(--txm)] text-sm">Message</p>
+                      <p className="mt-1 font-medium text-[var(--tx)]">{responses.message}</p>
                     </div>
                   </div>
-                  <div className="mt-5 text-xs uppercase tracking-[0.35em] text-platinum/60">
+                  <div className="mt-5 text-xs uppercase tracking-[0.35em] text-[var(--txm)]">
                     {status === 'sending' && 'Dispatching to EmailJS…'}
                     {status === 'sent' && 'Message delivered successfully.'}
                     {status === 'failed' && 'Delivery failed. See the chat thread above.'}

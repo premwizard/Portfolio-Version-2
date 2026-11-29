@@ -165,10 +165,10 @@ const Projects = () => {
           className="relative z-10 mb-14 text-center"
         >
 
-          <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-            <span>Featured </span> <span className="text-primary" >Projects</span>
+          <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--tx)]">
+            <span>Featured </span> <span className="text-primary">Projects</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-platinum/70 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[var(--txs)] sm:text-base">
           Choose a prompt and let the AI select the optimal project, or force an override to browse all work.
           </p>
         </motion.div>
@@ -179,28 +179,28 @@ const Projects = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="rounded-[32px] border border-platinum/10 bg-[var(--surf)]/90 p-6 shadow-[0_35px_80px_rgba(0,0,0,0.35)]"
+            className="rounded-[32px] border border-[var(--border2)] bg-[var(--surf)]/90 p-6 shadow-[0_35px_80px_rgba(0,0,0,0.28)]"
           >
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-platinum/10 pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.45em] text-primary/80">Terminal</p>
-                <h3 className="mt-3 text-2xl font-semibold">Rogue AI transcript</h3>
+                <h3 className="mt-3 text-2xl font-semibold text-[var(--tx)]">Rogue AI transcript</h3>
               </div>
-              <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-[var(--surf2)]/80 px-3 py-2 text-xs uppercase tracking-[0.35em] text-platinum/70">
+              <div className="flex items-center gap-2 rounded-full border border-primary/25 bg-[var(--surf2)]/90 px-3 py-2 text-xs uppercase tracking-[0.35em] text-[var(--txs)]">
                 <span className="h-2 w-2 rounded-full bg-primary animate-pulse" /> Live session
               </div>
             </div>
 
-            <div className="mt-6 space-y-4 rounded-[28px] border border-platinum/10 bg-[var(--bg)]/80 p-5 font-mono text-sm leading-7 text-platinum/80 shadow-[inset_0_0_30px_rgba(184,204,216,0.02)]">
+            <div className="mt-6 space-y-4 rounded-[28px] border border-[var(--border)] bg-[var(--bg)]/80 p-5 font-mono text-sm leading-7 text-[var(--txs)]">
               {history.map((line, index) => (
                 <div key={`${line.role}-${index}`} className="space-y-1">
-                  <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-platinum/60">
+                  <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-[var(--txm)]">
                     <span className={line.role === 'user' ? 'text-warm' : 'text-primary'}>
                       {line.role === 'user' ? 'USER' : 'AI'}
                     </span>
                     <span>{line.role === 'user' ? '>' : '>'}</span>
                   </div>
-                  <p className={`whitespace-pre-wrap ${line.role === 'user' ? 'text-platinum' : 'text-platinum/80'}`}>
+                  <p className={`whitespace-pre-wrap ${line.role === 'user' ? 'text-[var(--tx)]' : 'text-[var(--txs)]'}`}>
                     {line.text}
                   </p>
                 </div>
@@ -208,11 +208,11 @@ const Projects = () => {
 
               {isTyping && (
                 <div className="space-y-1">
-                  <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-platinum/60">
+                  <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-[var(--txm)]">
                     <span className="text-primary">AI</span>
                     <span>{'>'}</span>
                   </div>
-                  <p className="text-platinum/80">{typing}<span className="inline-block h-4 w-1 animate-[blink_1.2s_steps(2, end)_infinite] bg-platinum/80 align-middle" /></p>
+                  <p className="text-[var(--txs)]">{typing}<span className="inline-block h-4 w-1 animate-[blink_1.2s_steps(2, end)_infinite] bg-[var(--acc)] align-middle" /></p>
                 </div>
               )}
             </div>
@@ -222,7 +222,7 @@ const Projects = () => {
                 type="button"
                 onClick={() => handlePrompt('ai')}
                 disabled={isTyping}
-                className="rounded-full border border-primary/30 bg-[var(--surf)]/90 px-4 py-3 text-sm font-semibold uppercase tracking-[0.35em] transition-all duration-300 hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-full border border-primary/30 bg-[var(--surf2)]/90 px-4 py-3 text-sm font-semibold uppercase tracking-[0.35em] text-[var(--tx)] transition-all duration-300 hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Show AI projects
               </button>
@@ -230,7 +230,7 @@ const Projects = () => {
                 type="button"
                 onClick={() => handlePrompt('healthcare')}
                 disabled={isTyping}
-                className="rounded-full border border-primary/30 bg-[var(--surf)]/90 px-4 py-3 text-sm font-semibold uppercase tracking-[0.35em] transition-all duration-300 hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-full border border-primary/30 bg-[var(--surf2)]/90 px-4 py-3 text-sm font-semibold uppercase tracking-[0.35em] text-[var(--tx)] transition-all duration-300 hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Show healthcare systems
               </button>
@@ -238,7 +238,7 @@ const Projects = () => {
                 type="button"
                 onClick={() => handlePrompt('surprise')}
                 disabled={isTyping}
-                className="rounded-full border border-primary/30 bg-[var(--surf)]/90 px-4 py-3 text-sm font-semibold uppercase tracking-[0.35em] transition-all duration-300 hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-full border border-primary/30 bg-[var(--surf2)]/90 px-4 py-3 text-sm font-semibold uppercase tracking-[0.35em] text-[var(--tx)] transition-all duration-300 hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Show a random project
               </button>
@@ -260,24 +260,24 @@ const Projects = () => {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="space-y-6"
           >
-            <div className="rounded-[32px] border border-platinum/10 bg-[var(--surf)]/90 p-6 shadow-[0_35px_80px_rgba(0,0,0,0.35)]">
+            <div className="rounded-[32px] border border-[var(--border2)] bg-[var(--surf)]/90 p-6 shadow-[0_35px_80px_rgba(0,0,0,0.28)]">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-xs uppercase tracking-[0.35em] text-primary/80">Match result</p>
-                  <h3 className="mt-3 text-3xl font-semibold">{selectedProject ? selectedProject.title : 'Awaiting command...'}</h3>
+                  <h3 className="mt-3 text-3xl font-semibold text-[var(--tx)]">{selectedProject ? selectedProject.title : 'Awaiting command...'}</h3>
                 </div>
-                <div className="rounded-3xl bg-[var(--bg)]/60 px-4 py-3 text-xs uppercase tracking-[0.35em] text-platinum/70">
+                <div className="rounded-3xl bg-[var(--bg)]/60 border border-[var(--border)] px-4 py-3 text-xs uppercase tracking-[0.35em] text-[var(--txs)]">
                   {selectedProject ? selectedProject.category : 'Rogue AI Network'}
                 </div>
               </div>
 
               {selectedProject ? (
                 <>
-                  <p className="mt-5 text-sm leading-7 text-platinum/70">{selectedProject.description}</p>
-                  <p className="mt-4 italic text-sm text-platinum/70">"{witty || 'The AI is thinking...'}"</p>
+                  <p className="mt-5 text-sm leading-7 text-[var(--txs)]">{selectedProject.description}</p>
+                  <p className="mt-4 italic text-sm text-[var(--txs)]">"{witty || 'The AI is thinking...'}"</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {selectedProject.tags.map((tag) => (
-                      <span key={tag} className="rounded-full border border-primary/20 bg-[var(--surf)]/80 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-platinum/70">
+                      <span key={tag} className="rounded-full border border-primary/25 bg-[var(--surf2)]/80 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-[var(--txs)]">
                         {tag}
                       </span>
                     ))}
@@ -287,7 +287,7 @@ const Projects = () => {
                   </div>
                 </>
               ) : (
-                <div className="mt-5 rounded-[28px] border border-dashed border-platinum/10 bg-[var(--surf)]/70 p-6 text-center text-sm text-platinum/70">
+                <div className="mt-5 rounded-[28px] border border-dashed border-[var(--border2)] bg-[var(--surf2)]/50 p-6 text-center text-sm text-[var(--txs)]">
                   The AI will reveal the optimal project once you ask it a question. Use the prompt buttons to begin.
                 </div>
               )}
@@ -303,7 +303,7 @@ const Projects = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-16 w-full border-y border-platinum/10 bg-[var(--surf)]/90 px-6 sm:px-12 py-12 shadow-[0_35px_80px_rgba(0,0,0,0.35)]"
+          className="mt-16 w-full border-y border-[var(--border2)] bg-[var(--surf)]/90 px-6 sm:px-12 py-12 shadow-[0_35px_80px_rgba(0,0,0,0.28)]"
         >
           <div className="max-w-7xl mx-auto">
             <div className="mb-8 flex items-center gap-3 text-sm uppercase tracking-[0.35em] text-primary/80">
@@ -311,18 +311,18 @@ const Projects = () => {
             </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {projects.map((project) => (
-                <article key={project.id} className="flex flex-col rounded-[28px] border border-platinum/10 bg-[var(--bg)]/80 p-5 transition-all duration-300 hover:border-primary/30 hover:bg-[var(--surf)]/90">
+                <article key={project.id} className="flex flex-col rounded-[28px] border border-[var(--border)] bg-[var(--bg)]/80 p-5 transition-all duration-300 hover:border-primary/40 hover:bg-[var(--surf2)]/90">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h4 className="text-xl font-semibold">{project.title}</h4>
-                      <p className="mt-2 text-xs uppercase tracking-[0.35em] text-platinum/70">{project.category}</p>
+                      <h4 className="text-xl font-semibold text-[var(--tx)]">{project.title}</h4>
+                      <p className="mt-2 text-xs uppercase tracking-[0.35em] text-[var(--txm)]">{project.category}</p>
                     </div>
                     <div className="shrink-0 rounded-full bg-primary/10 px-3 py-1 text-[11px] uppercase tracking-[0.35em] text-primary">{project.tags.length} tags</div>
                   </div>
-                  <p className="mt-4 text-sm leading-7 text-platinum/70 grow">{project.description}</p>
+                  <p className="mt-4 text-sm leading-7 text-[var(--txs)] grow">{project.description}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
-                      <span key={tag} className="rounded-full border border-primary/20 bg-[var(--surf)]/80 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-platinum/70">
+                      <span key={tag} className="rounded-full border border-primary/25 bg-[var(--surf2)]/80 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-[var(--txs)]">
                         {tag}
                       </span>
                     ))}

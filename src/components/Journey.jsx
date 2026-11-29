@@ -114,16 +114,16 @@ const BookPage = ({ title, items, isLeft, currentPage }) => {
               <p className="text-primary/90 font-medium text-sm">
                 {item.organization}
               </p>
-              <p className="text-platinum/70 leading-relaxed text-sm">
+              <p className="text-[var(--txs)] leading-relaxed text-sm">
                 {item.description}
               </p>
               {item.isCurrent && (
                 <div className="flex items-center gap-2 mt-2">
                   <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--acc)] opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--acc)]" />
                   </span>
-                  <span className="text-xs font-medium tracking-wider text-emerald-400/80">CURRENT</span>
+                  <span className="text-xs font-medium tracking-wider text-[var(--acc)]">CURRENT</span>
                 </div>
               )}
             </motion.div>
@@ -248,14 +248,14 @@ const Journey = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16 relative z-30"
         >
-          <h2 className="text-4xl md:text-6xl font-bold mb-4">
+          <h2 className="text-4xl md:text-6xl font-bold mb-4 text-[var(--tx)]">
             My{' '}
             <span className="font-serif italic text-primary text-glow">
               Journey
             </span>
           </h2>
           <div className="mx-auto h-[1px] w-32 bg-primary mb-4" />
-          <p className="mx-auto max-w-lg text-sm text-platinum/50 leading-relaxed">
+          <p className="mx-auto max-w-lg text-sm text-[var(--txs)] leading-relaxed">
             An open book of experiences and education — each page a chapter in the story of growth and discovery.
           </p>
         </motion.div>
@@ -296,16 +296,16 @@ const Journey = () => {
                       <p className="text-primary/90 font-medium text-sm">
                         {item.organization}
                       </p>
-                      <p className="text-platinum/70 leading-relaxed text-sm">
+                      <p className="text-[var(--txs)] leading-relaxed text-sm">
                         {item.description}
                       </p>
                       {item.isCurrent && (
                         <div className="flex items-center gap-2 mt-2">
                           <span className="relative flex h-2 w-2">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--acc)] opacity-75" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--acc)]" />
                           </span>
-                          <span className="text-xs font-medium tracking-wider text-emerald-400/80">CURRENT</span>
+                          <span className="text-xs font-medium tracking-wider text-[var(--acc)]">CURRENT</span>
                         </div>
                       )}
                     </motion.div>
@@ -337,7 +337,7 @@ const Journey = () => {
                       <p className="text-primary/90 font-medium text-sm">
                         {item.organization}
                       </p>
-                      <p className="text-platinum/70 leading-relaxed text-sm">
+                      <p className="text-[var(--txs)] leading-relaxed text-sm">
                         {item.description}
                       </p>
                     </motion.div>

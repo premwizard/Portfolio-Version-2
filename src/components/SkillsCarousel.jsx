@@ -91,7 +91,7 @@ const SkillsCarousel = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16 transition-colors duration-300"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-platinum transition-colors duration-300">
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-[var(--tx)] transition-colors duration-300">
             Skills <span className="text-primary italic font-serif text-glow">& Technologies</span>
           </h2>
         </motion.div>
@@ -126,25 +126,25 @@ const SkillsCarousel = () => {
                   return (
                     <SwiperSlide key={index} className="flex justify-center">
                       <div className="group">
-                        <div className="glass-card relative flex h-40 w-40 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl transition-all duration-300 shadow-[inset_0_0_20px_rgba(184,204,216,0.08)] backdrop-blur-xl"
+                        <div className="glass-card relative flex h-40 w-40 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl transition-all duration-300 shadow-[inset_0_0_20px_var(--border)] backdrop-blur-xl"
                           style={{
-                            border: '1px solid var(--color-border)',
-                            backgroundColor: `color-mix(in srgb, var(--color-surface) 5%, transparent)`,
+                            border: '1px solid var(--border2)',
+                            backgroundColor: 'color-mix(in srgb, var(--surf) 65%, transparent)',
                           }}
                           onMouseEnter={(e) => {
-                            e.currentTarget.style.boxShadow = `0 0 20px var(--color-primary), inset 0 0 20px rgba(184,204,216,0.08)`;
+                            e.currentTarget.style.boxShadow = '0 0 20px var(--border2), inset 0 0 20px var(--border)';
                           }}
                           onMouseLeave={(e) => {
-                            e.currentTarget.style.boxShadow = `inset 0 0 20px rgba(184,204,216,0.08)`;
+                            e.currentTarget.style.boxShadow = 'inset 0 0 20px var(--border)';
                           }}
                         >
                           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none"></div>
-                          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#b8ccd8]/10 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none" />
+                          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[var(--acc)]/10 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none" />
                           <IconComponent
                             size={38}
-                            className="transition-colors duration-300 group-hover:text-primary drop-shadow-[0_0_15px_var(--border2)] text-platinum"
+                            className="transition-colors duration-300 group-hover:text-primary drop-shadow-[0_0_15px_var(--border2)] text-[var(--tx)]"
                           />
-                          <h3 className="text-sm font-semibold transition-colors duration-300 group-hover:text-primary text-platinum/80">
+                          <h3 className="text-sm font-semibold transition-colors duration-300 group-hover:text-primary text-[var(--txs)]">
                             {skill.name}
                           </h3>
                         </div>
@@ -175,25 +175,25 @@ const SkillsCarousel = () => {
                       className="flex justify-center"
                     >
                       <div className="group">
-                        <div className="glass-card relative flex h-40 w-40 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl transition-all duration-300 shadow-[inset_0_0_20px_rgba(184,204,216,0.08)] backdrop-blur-xl"
+                        <div className="glass-card relative flex h-40 w-40 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl transition-all duration-300 shadow-[inset_0_0_20px_var(--border)] backdrop-blur-xl"
                           style={{
-                            border: '1px solid var(--color-border)',
-                            backgroundColor: `color-mix(in srgb, var(--color-surface) 5%, transparent)`,
+                            border: '1px solid var(--border2)',
+                            backgroundColor: 'color-mix(in srgb, var(--surf) 65%, transparent)',
                           }}
                           onMouseEnter={(e) => {
-                            e.currentTarget.style.boxShadow = `0 0 20px var(--color-primary), inset 0 0 20px rgba(184,204,216,0.08)`;
+                            e.currentTarget.style.boxShadow = '0 0 20px var(--border2), inset 0 0 20px var(--border)';
                           }}
                           onMouseLeave={(e) => {
-                            e.currentTarget.style.boxShadow = `inset 0 0 20px rgba(184,204,216,0.08)`;
+                            e.currentTarget.style.boxShadow = 'inset 0 0 20px var(--border)';
                           }}
                         >
                           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none"></div>
-                          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#b8ccd8]/10 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none" />
+                          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[var(--acc)]/10 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none" />
                           <IconComponent
                             size={38}
-                            className="transition-colors duration-300 group-hover:text-primary drop-shadow-[0_0_15px_var(--border2)] text-platinum"
+                            className="transition-colors duration-300 group-hover:text-primary drop-shadow-[0_0_15px_var(--border2)] text-[var(--tx)]"
                           />
-                          <h3 className="text-sm font-semibold transition-colors duration-300 group-hover:text-primary text-platinum/80">
+                          <h3 className="text-sm font-semibold transition-colors duration-300 group-hover:text-primary text-[var(--txs)]">
                             {skill.name}
                           </h3>
                         </div>
@@ -214,7 +214,7 @@ const SkillsCarousel = () => {
         >
           <motion.button
             onClick={() => setShowAll(!showAll)}
-            className="group relative px-6 py-2 rounded-full border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary font-medium text-sm transition-all duration-300 hover:border-primary/50 hover:shadow-[0_0_20px_rgba(212,150,122,0.3)]"
+            className="group relative px-6 py-2 rounded-full border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary font-medium text-sm transition-all duration-300 hover:border-primary/50 hover:shadow-[0_0_20px_var(--border2)]"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >

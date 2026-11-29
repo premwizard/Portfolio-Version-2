@@ -79,26 +79,22 @@ const Testimonials = () => {
         <div
           className="relative flex h-full w-full flex-col p-8 sm:p-10 select-none"
           style={{
-            background: isLightMode
-              ? 'linear-gradient(155deg, #f9f3eb 0%, #eadbce 100%)'
-              : 'linear-gradient(155deg, #1b1316 0%, #0b080a 100%)',
-            border: isLightMode
-              ? '1px solid rgba(181, 98, 42, 0.3)'
-              : '1px solid rgba(212, 150, 122, 0.28)',
+            background: 'linear-gradient(155deg, var(--surf2) 0%, var(--bg) 100%)',
+            border: '1px solid var(--border2)',
             borderRadius: 'inherit',
-            color: 'var(--tx, #f0ece8)',
+            color: 'var(--tx)',
           }}
         >
           {/* Top row: Stars + Decorative quote mark */}
           <div className="flex shrink-0 items-start justify-between mb-4">
             <div className="flex gap-2">
               {[...Array(rating)].map((_, i) => (
-                <FaStar key={i} style={{ color: 'var(--acc, #d4967a)' }} className="text-xl" />
+                <FaStar key={i} style={{ color: 'var(--acc)' }} className="text-xl" />
               ))}
             </div>
             <FaQuoteLeft
               className="text-5xl opacity-15"
-              style={{ color: 'var(--acc2, #c8845e)' }}
+              style={{ color: 'var(--acc2)' }}
             />
           </div>
 
@@ -116,7 +112,7 @@ const Testimonials = () => {
             <p
               className="text-lg sm:text-xl font-normal leading-[1.75] tracking-[0.02em] break-words py-1"
               style={{
-                color: isLightMode ? '#1a0e0a' : '#f4efe9',
+                color: 'var(--tx)',
               }}
             >
               &ldquo;{quote}&rdquo;
@@ -140,13 +136,14 @@ const Testimonials = () => {
 
   if (testimonials.length === 0) {
     return (
-      <section id="testimonials" className="py-20 px-4 md:px-8 max-w-7xl mx-auto text-center relative z-10" style={{ color: 'var(--tx, #f0ece8)' }}>
-        <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: 'var(--acc, #d4967a)' }}>Testimonials</h2>
-        <p className="text-lg opacity-80 mb-8" style={{ color: 'var(--pt, #b8ccd8)' }}>Be the first to leave a review!</p>
+      <section id="testimonials" className="py-20 px-4 md:px-8 max-w-7xl mx-auto text-center relative z-10 text-[var(--tx)]">
+        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-[var(--tx)]">
+          Testimonials
+        </h2>
+        <p className="text-lg mb-8 text-[var(--txs)]">Be the first to leave a review!</p>
         <button
           onClick={() => navigate('/review')}
-          className="px-8 py-4 rounded-xl font-bold text-[#080507] hover:scale-105 transition-transform"
-          style={{ backgroundColor: 'var(--acc, #d4967a)' }}
+          className="px-8 py-4 rounded-xl font-bold text-[var(--tx-on-acc)] bg-[var(--acc)] hover:scale-105 transition-transform shadow-[0_0_20px_var(--border2)]"
         >
           Write a Review
         </button>
@@ -157,14 +154,13 @@ const Testimonials = () => {
   return (
     <section
       id="testimonials"
-      className="py-20 px-4 md:px-8 max-w-7xl mx-auto relative z-10"
-      style={{ backgroundColor: 'transparent', color: 'var(--tx, #f0ece8)' }}
+      className="py-20 px-4 md:px-8 max-w-7xl mx-auto relative z-10 text-[var(--tx)]"
     >
       <div className="text-center mb-8">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: 'var(--acc, #d4967a)' }}>
+        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-[var(--tx)]">
           Testimonials
         </h2>
-        <p className="text-lg opacity-80" style={{ color: 'var(--pt, #b8ccd8)' }}>
+        <p className="text-lg text-[var(--txs)]">
           What others say about working with me
         </p>
       </div>
@@ -177,7 +173,7 @@ const Testimonials = () => {
           cardWidth={640}
           cardHeight={480}
           radius={22}
-          tint={isLightMode ? '#e6d8c8' : '#05060a'}
+          tint={isLightMode ? '#e6d8c8' : '#080507'}
           depth={220}
           spread={90}
           tilt={22}
@@ -204,10 +200,7 @@ const Testimonials = () => {
               </div>
               <div className="text-left">
                 <div className="flex items-center gap-2">
-                  <h4
-                    className="text-lg sm:text-xl font-bold tracking-wide"
-                    style={{ color: 'var(--pt, #b8ccd8)' }}
-                  >
+                  <h4 className="text-lg sm:text-xl font-bold tracking-wide text-[var(--tx)]">
                     {currentTestimonial.name}
                   </h4>
                   {currentTestimonial.linkedin && (
@@ -215,12 +208,7 @@ const Testimonials = () => {
                       href={formatLinkedinUrl(currentTestimonial.linkedin)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-transform hover:scale-105"
-                      style={{
-                        color: 'var(--acc, #d4967a)',
-                        borderColor: 'var(--border2, rgba(212,150,122,0.25))',
-                        backgroundColor: 'color-mix(in srgb, var(--acc) 10%, transparent)',
-                      }}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border2)] text-[var(--acc)] bg-[var(--acc)]/10 transition-transform hover:scale-105"
                       aria-label={`${currentTestimonial.name}'s LinkedIn`}
                     >
                       <FaLinkedin className="text-sm" />
@@ -229,10 +217,7 @@ const Testimonials = () => {
                   )}
                 </div>
                 {(currentTestimonial.role || currentTestimonial.company) && (
-                  <p
-                    className="text-sm tracking-wide mt-0.5"
-                    style={{ color: isLightMode ? '#5a4035' : 'rgba(184, 204, 216, 0.78)' }}
-                  >
+                  <p className="text-sm tracking-wide mt-0.5 text-[var(--txs)]">
                     {currentTestimonial.role}
                     {currentTestimonial.company ? ` • ${currentTestimonial.company}` : ''}
                   </p>
@@ -244,8 +229,7 @@ const Testimonials = () => {
 
         <button
           onClick={() => navigate('/review')}
-          className="px-8 py-4 rounded-xl font-bold text-[#080507] hover:scale-105 transition-transform shadow-[0_0_20px_rgba(212,150,122,0.4)]"
-          style={{ backgroundColor: 'var(--acc, #d4967a)' }}
+          className="px-8 py-4 rounded-xl font-bold text-[var(--tx-on-acc)] bg-[var(--acc)] hover:scale-105 transition-transform shadow-[0_0_20px_var(--border2)]"
         >
           Worked with me? Share Your Experience
         </button>

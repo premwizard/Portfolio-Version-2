@@ -12,7 +12,7 @@ const About = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16 transition-colors duration-300"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-platinum">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[var(--tx)]">
             About <span className="text-primary italic font-serif text-glow">Me</span>
           </h2>
           <div className="h-[1px] w-24 bg-primary mx-auto transition-colors duration-300"></div>
@@ -77,7 +77,7 @@ I’m particularly interested in building systems using LLMs, RAG, and modern fu
   <div
     className="absolute inset-0 rounded-2xl"
     style={{
-      boxShadow: "0 0 20px rgba(224,169,109,0.6), 0 20px 60px rgba(183,110,121,0.4)",
+      boxShadow: "0 0 24px color-mix(in srgb, var(--acc) 45%, transparent), 0 20px 60px color-mix(in srgb, var(--acc2) 30%, transparent)",
     }}
   ></div>
 

@@ -67,7 +67,7 @@ const MicroParticles = () => {
       {particles.map((p, i) => (
         <motion.div
           key={i}
-          className="absolute rounded-full bg-[#FF9A5A] shadow-[0_0_8px_rgba(255,154,90,0.8)]"
+          className="absolute rounded-full bg-[var(--acc)] shadow-[0_0_8px_var(--border2)]"
           style={{ width: p.width, height: p.height, left: p.left, top: p.top, opacity: p.opacity }}
           animate={{ y: p.animY, x: p.animX, opacity: p.animOpacity }}
           transition={{ duration: p.duration, repeat: Infinity, ease: "linear", delay: p.delay }}
@@ -197,7 +197,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-              className="mb-4 block text-xs font-semibold uppercase tracking-[0.3em] text-[#FF9A5A] sm:text-sm"
+              className="mb-4 block text-xs font-semibold uppercase tracking-[0.3em] text-[var(--acc)] sm:text-sm"
             >
               Welcome to my world
             </motion.span>
@@ -207,10 +207,10 @@ const Hero = () => {
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
               className="mb-6 text-4xl font-bold leading-tight sm:text-5xl md:text-6xl lg:text-7xl tracking-tight"
             >
-              <span className="text-[#E88A5B] drop-shadow-[0_0_15px_rgba(200,169,107,0.3)]">
+              <span className="text-[var(--acc)] text-glow">
                 {displayText}
               </span>
-              <span className="animate-pulse text-[#E88A5B] ml-1">|</span>
+              <span className="animate-pulse text-[var(--acc2)] ml-1">|</span>
             </motion.h1>
           </div>
 
@@ -218,7 +218,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-            className="mb-10 flex flex-nowrap items-center justify-center lg:justify-start gap-3 text-lg font-light md:text-xl text-neutral-400 transition-colors duration-300 w-full"
+            className="mb-10 flex flex-nowrap items-center justify-center lg:justify-start gap-3 text-lg font-light md:text-xl text-[var(--txs)] transition-colors duration-300 w-full"
             style={{ lineHeight: 1 }}
           >
             <span className="shrink-0" style={{ lineHeight: 1 }}>
@@ -237,7 +237,7 @@ const Hero = () => {
               <AnimatePresence mode="wait">
                 <motion.span
                   key={ROLES[roleIndex]}
-                  className="whitespace-nowrap font-medium text-[#C8A96B]"
+                  className="whitespace-nowrap font-medium text-[var(--acc2)]"
                   style={{
                     position: 'relative',
                     display: 'inline-block',
@@ -263,7 +263,7 @@ const Hero = () => {
           >
             <MagneticButton
               href="#projects"
-              className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[#FF9A5A] px-8 py-4 font-semibold text-[#050505] transition-all duration-300 shadow-[0_0_20px_rgba(255,154,90,0.3)] hover:shadow-[0_0_35px_rgba(255,154,90,0.5)] sm:w-auto"
+              className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[var(--acc)] px-8 py-4 font-semibold text-[var(--tx-on-acc)] transition-all duration-300 shadow-[0_0_20px_var(--border2)] hover:shadow-[0_0_32px_color-mix(in_srgb,var(--acc)_45%,transparent)] sm:w-auto"
             >
               <span className="relative z-10 flex items-center gap-2">
                 View Projects{' '}
@@ -276,11 +276,7 @@ const Hero = () => {
 
             <MagneticButton
               href="#contact"
-              className="flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 transition-all duration-300 sm:w-auto bg-white/5 backdrop-blur-md hover:bg-white/10"
-              style={{
-                border: '1px solid rgba(255,255,255,0.1)',
-                color: 'white',
-              }}
+              className="flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 transition-all duration-300 sm:w-auto bg-[var(--surf)]/80 backdrop-blur-md hover:bg-[var(--surf2)] border border-[var(--border2)] text-[var(--tx)]"
             >
               Contact Me <Download size={18} />
             </MagneticButton>
@@ -303,21 +299,19 @@ const Hero = () => {
         aria-hidden
       >
         <span
-          className="uppercase"
-          style={{ fontSize: 9, letterSpacing: '0.2em', color: 'rgba(255,255,255,0.4)', transition: 'color 0.3s ease' }}
+          className="uppercase text-[var(--txm)]"
+          style={{ fontSize: 9, letterSpacing: '0.2em', transition: 'color 0.3s ease' }}
         >
           SCROLL
         </span>
         <div
-          className="relative mx-auto w-px overflow-visible transition-colors duration-300"
+          className="relative mx-auto w-px overflow-visible transition-colors duration-300 bg-[var(--acc)]/25"
           style={{
             height: 40,
-            backgroundColor: `rgba(255,154,90,0.2)`,
           }}
         >
           <motion.div
-            className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full transition-colors duration-300 shadow-[0_0_10px_rgba(255,154,90,0.8)]"
-            style={{ backgroundColor: '#FF9A5A' }}
+            className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full transition-colors duration-300 bg-[var(--acc)] shadow-[0_0_10px_var(--acc)]"
             animate={{ y: [2, 30, 2] }}
             transition={{
               duration: 1.5,
