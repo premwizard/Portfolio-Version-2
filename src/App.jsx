@@ -6,6 +6,7 @@ import { FaGithub, FaLinkedinIn, FaYoutube, FaXTwitter } from 'react-icons/fa6';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import LoadingScreen from './components/LoadingScreen';
+import GalaxyBackground from './components/effects/GalaxyBackground';
 
 // Lazy loaded below-the-fold sections for faster initial load
 const About = React.lazy(() => import('./components/About'));
@@ -15,9 +16,6 @@ const Certificates = React.lazy(() => import('./components/Certificates'));
 const Projects = React.lazy(() => import('./components/Projects'));
 const Testimonials = React.lazy(() => import('./components/Testimonials'));
 const Contact = React.lazy(() => import('./components/Contact'));
-
-// Lazy loaded background effect
-const GalaxyBackground = React.lazy(() => import('./components/effects/GalaxyBackground'));
 
 // Pages
 const Review = React.lazy(() => import('./pages/Review'));
@@ -105,7 +103,6 @@ const Portfolio = ({ visitorCount }) => (
 );
 
 function App() {
-  const [effectsReady, setEffectsReady] = useState(false);
   const [visitorCount, setVisitorCount] = useState(null);
 
   useEffect(() => {
@@ -120,13 +117,11 @@ function App() {
       behavior: 'instant',
     });
 
-    // Defer ambient effects and visitor counter until after initial paint
+    // Defer visitor counter telemetry until after initial paint
     const scheduleIdle = window.requestIdleCallback || ((cb) => window.setTimeout(cb, 150));
     const cancelIdle = window.cancelIdleCallback || window.clearTimeout;
 
     const idleId = scheduleIdle(() => {
-      setEffectsReady(true);
-
       import('./utils/visitorCounter')
         .then(({ incrementVisitorCount }) => incrementVisitorCount())
         .then((count) => {
@@ -142,12 +137,8 @@ function App() {
 
   return (
     <div className="min-h-screen bg-background text-pearl relative selection:bg-primary/30 selection:text-pearl transition-colors duration-300">
-      {effectsReady && (
-        <Suspense fallback={null}>
-          <GalaxyBackground />
-        </Suspense>
-      )}
-
+      <GalaxyBackground />
+      
       <div className="relative z-10">
         <Suspense fallback={<LoadingScreen isLoading />}>
           <Routes>

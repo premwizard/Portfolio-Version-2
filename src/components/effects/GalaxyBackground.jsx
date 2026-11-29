@@ -107,6 +107,7 @@ const GalaxyBackground = () => {
         clickWarp
         starColors={DARK_STAR_COLORS}
         twinkleIntensity={0.6}
+        intro={false}
         lightMode={false}
         transparent={true}
         backgroundColor="#080507"
