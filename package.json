@@ -13,6 +13,7 @@
     "@react-three/fiber": "^9.6.1",
     "@react-three/postprocessing": "^3.0.4",
     "@supabase/supabase-js": "^2.108.2",
+    "@yogesharc/thinking-orbs": "^0.1.2",
     "emailjs-com": "^3.2.0",
     "framer-motion": "^12.40.0",
     "gsap": "^3.15.1",

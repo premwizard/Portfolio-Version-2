@@ -16,10 +16,8 @@ const Projects = React.lazy(() => import('./components/Projects'));
 const Testimonials = React.lazy(() => import('./components/Testimonials'));
 const Contact = React.lazy(() => import('./components/Contact'));
 
-// Lazy loaded ambient / interactive background effects
-const ParticleBackground = React.lazy(() => import('./components/ParticleBackground'));
-const ThreeLightning = React.lazy(() => import('./components/effects/ThreeLightning'));
-const AudioToggle = React.lazy(() => import('./components/AudioToggle'));
+// Lazy loaded background effect
+const GalaxyBackground = React.lazy(() => import('./components/effects/GalaxyBackground'));
 
 // Pages
 const Review = React.lazy(() => import('./pages/Review'));
@@ -142,9 +140,7 @@ function App() {
     <div className="min-h-screen bg-background text-pearl relative selection:bg-primary/30 selection:text-pearl transition-colors duration-300">
       {effectsReady && (
         <Suspense fallback={null}>
-          <ThreeLightning />
-          <ParticleBackground />
-          <AudioToggle />
+          <GalaxyBackground />
         </Suspense>
       )}
 
