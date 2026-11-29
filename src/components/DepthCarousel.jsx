@@ -410,7 +410,7 @@ const DepthCarousel = ({
         <>
           <button
             type="button"
-            className="absolute left-4 top-1/2 z-[3000] grid h-[42px] w-[42px] -translate-y-1/2 place-items-center rounded-full border border-[var(--border2)] bg-[var(--surf)]/85 text-[var(--tx)] backdrop-blur-md transition-[background,border-color,transform] duration-200 hover:border-[var(--acc)] hover:bg-[var(--surf2)] active:scale-95"
+            className="absolute left-4 top-1/2 z-30 grid h-[42px] w-[42px] -translate-y-1/2 place-items-center rounded-full border border-[var(--border2)] bg-[var(--surf)]/85 text-[var(--tx)] backdrop-blur-md transition-[background,border-color,transform] duration-200 hover:border-[var(--acc)] hover:bg-[var(--surf2)] active:scale-95"
             aria-label="Previous slide"
             onClick={() => navigateBy(-1)}
           >
@@ -427,7 +427,7 @@ const DepthCarousel = ({
           </button>
           <button
             type="button"
-            className="absolute right-4 top-1/2 z-[3000] grid h-[42px] w-[42px] -translate-y-1/2 place-items-center rounded-full border border-[var(--border2)] bg-[var(--surf)]/85 text-[var(--tx)] backdrop-blur-md transition-[background,border-color,transform] duration-200 hover:border-[var(--acc)] hover:bg-[var(--surf2)] active:scale-95"
+            className="absolute right-4 top-1/2 z-30 grid h-[42px] w-[42px] -translate-y-1/2 place-items-center rounded-full border border-[var(--border2)] bg-[var(--surf)]/85 text-[var(--tx)] backdrop-blur-md transition-[background,border-color,transform] duration-200 hover:border-[var(--acc)] hover:bg-[var(--surf2)] active:scale-95"
             aria-label="Next slide"
             onClick={() => navigateBy(1)}
           >
@@ -447,7 +447,7 @@ const DepthCarousel = ({
 
       {showIndicators && count > 1 && (
         <div
-          className="absolute bottom-4 left-1/2 z-[3000] flex -translate-x-1/2 gap-2 rounded-full border border-[var(--border)] bg-[var(--surf)]/75 px-3 py-2 backdrop-blur-sm"
+          className="absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 gap-2 rounded-full border border-[var(--border)] bg-[var(--surf)]/75 px-3 py-2 backdrop-blur-sm"
           role="tablist"
           aria-label="Slides"
         >

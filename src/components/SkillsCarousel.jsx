@@ -78,22 +78,22 @@ const SkillsCarousel = () => {
   const [showAll, setShowAll] = useState(false);
 
   return (
-    <section id="skills-carousel" className="py-24 px-6 relative z-10 overflow-hidden transition-colors duration-300">
-      {/* Background Effects */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none transition-colors duration-300"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full blur-[120px] pointer-events-none transition-colors duration-300" style={{ backgroundColor: 'color-mix(in srgb, var(--color-secondary) 5%, transparent)' }}></div>
-
+    <section id="skills-carousel" className="relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip bg-transparent transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16 transition-colors duration-300"
+          className="text-center mb-12 sm:mb-14 transition-colors duration-300"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-[var(--tx)] transition-colors duration-300">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--tx)] transition-colors duration-300">
             Skills <span className="text-primary italic font-serif text-glow">& Technologies</span>
           </h2>
+          <div className="mx-auto mt-4 mb-4 h-px w-28 bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent" />
+          <p className="mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--txs)]">
+            Languages, frameworks, cloud platforms, and AI tooling powering my builds.
+          </p>
         </motion.div>
 
         <AnimatePresence mode="wait">

@@ -1,48 +1,15 @@
-import React, { useState, useEffect, useRef, Suspense } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Download } from 'lucide-react';
 
 import HeroIllustration from './HeroIllustration';
+import SpecularButton from './SpecularButton';
 
 const ROLES = [
   'AI Product Engineer',
   'Full Stack Developer',
   'UI/UX Designer',
 ];
-
-const MagneticButton = ({ children, className, href, style }) => {
-  const ref = useRef(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-
-  const handleMouse = (e) => {
-    const { clientX, clientY } = e;
-    const { height, width, left, top } = ref.current.getBoundingClientRect();
-    const middleX = clientX - (left + width / 2);
-    const middleY = clientY - (top + height / 2);
-    setPosition({ x: middleX * 0.25, y: middleY * 0.25 });
-  };
-
-  const reset = () => {
-    setPosition({ x: 0, y: 0 });
-  };
-
-  return (
-    <motion.a
-      href={href}
-      ref={ref}
-      onMouseMove={handleMouse}
-      onMouseLeave={reset}
-      animate={{ x: position.x, y: position.y }}
-      transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
-      className={className}
-      style={style}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-    >
-      {children}
-    </motion.a>
-  );
-};
 
 const MicroParticles = () => {
   const particles = React.useMemo(() => {
@@ -171,18 +138,18 @@ const Hero = () => {
       ref={sectionRef}
       id="home"
       onMouseMove={handleMouseMove}
-      className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pb-24 pt-20 transition-colors duration-300"
+      className="relative flex min-h-screen items-center justify-center overflow-x-clip px-4 sm:px-6 lg:px-8 pb-24 pt-20 transition-colors duration-300"
     >
       {/* Ambient background glows inherited and enhanced */}
       <div className="absolute inset-0 pointer-events-none z-0">
-        {/* Soft orange glow on right side - Theme adaptive */}
-        <div className="absolute top-0 right-0 h-full w-[60%] bg-[radial-gradient(ellipse_at_right,_var(--tw-gradient-stops))] from-[var(--acc)]/15 via-[var(--acc)]/5 to-transparent blur-[80px] transition-colors duration-300" />
+        {/* Soft accent glow on right side - Theme adaptive */}
+        <div className="absolute top-0 right-0 h-full w-[60%] bg-[radial-gradient(ellipse_at_right,_var(--tw-gradient-stops))] from-[var(--acc)]/12 via-[var(--acc)]/4 to-transparent blur-[80px] transition-colors duration-300" />
       </div>
 
-      {/* 2. Mouse Glow Effect - Direct DOM update via rAF to avoid re-renders */}
+      {/* Mouse Glow Effect - Scoped inside Hero section */}
       <div
         ref={glowRef}
-        className="pointer-events-none fixed inset-0 z-0 mix-blend-screen transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 z-0 mix-blend-screen transition-opacity duration-300"
       />
 
       {/* Note: The main background color, noise texture, and micro particles 
@@ -254,32 +221,62 @@ const Hero = () => {
             </span>
           </motion.div>
 
-          {/* 6. Button Hover Enhancement (Magnetic) */}
+          {/* 6. Specular CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
             className="flex flex-col w-full sm:w-auto items-center justify-center lg:justify-start gap-4 sm:flex-row sm:gap-6"
           >
-            <MagneticButton
+            <SpecularButton
               href="#projects"
-              className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[var(--acc)] px-8 py-4 font-semibold text-[var(--tx-on-acc)] transition-all duration-300 shadow-[0_0_20px_var(--border2)] hover:shadow-[0_0_32px_color-mix(in_srgb,var(--acc)_45%,transparent)] sm:w-auto"
+              size="lg"
+              radius={999}
+              tint="var(--acc)"
+              tintOpacity={1}
+              textColor="var(--tx-on-acc)"
+              lineColor="var(--tx)"
+              baseColor="var(--acc2)"
+              intensity={1}
+              idleIntensity={0.35}
+              shineSize={10}
+              shineFade={34}
+              thickness={1.2}
+              glow={1}
+              followMouse
+              proximity={250}
+              className="group w-full sm:w-auto px-8 py-4 text-base font-semibold shadow-[0_0_20px_var(--border2)]"
             >
-              <span className="relative z-10 flex items-center gap-2">
-                View Projects{' '}
-                <ArrowRight
-                  size={18}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </span>
-            </MagneticButton>
+              <span>View Projects</span>
+              <ArrowRight
+                size={18}
+                className="transition-transform group-hover:translate-x-1"
+              />
+            </SpecularButton>
 
-            <MagneticButton
+            <SpecularButton
               href="#contact"
-              className="flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 transition-all duration-300 sm:w-auto bg-[var(--surf)]/80 backdrop-blur-md hover:bg-[var(--surf2)] border border-[var(--border2)] text-[var(--tx)]"
+              size="lg"
+              radius={999}
+              tint="var(--surf)"
+              tintOpacity={0.78}
+              blur={12}
+              textColor="var(--tx)"
+              lineColor="var(--acc)"
+              baseColor="var(--acc2)"
+              intensity={1}
+              idleIntensity={0.35}
+              shineSize={10}
+              shineFade={34}
+              thickness={1.2}
+              glow={1}
+              followMouse
+              proximity={250}
+              className="w-full sm:w-auto px-8 py-4 text-base font-medium"
             >
-              Contact Me <Download size={18} />
-            </MagneticButton>
+              <span>Contact Me</span>
+              <Download size={18} />
+            </SpecularButton>
           </motion.div>
         </div>
 

@@ -154,22 +154,21 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="py-24 relative z-10 overflow-hidden bg-transparent">
-      <div className="absolute left-1/2 top-10 h-24 w-24 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="projects" className="relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip bg-transparent">
+      <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8 }}
-          className="relative z-10 mb-14 text-center"
+          className="relative z-10 mb-12 sm:mb-14 text-center"
         >
-
-          <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--tx)]">
-            <span>Featured </span> <span className="text-primary">Projects</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--tx)]">
+            Featured <span className="text-primary italic font-serif text-glow">Projects</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[var(--txs)] sm:text-base">
-          Choose a prompt and let the AI select the optimal project, or force an override to browse all work.
+          <div className="mx-auto mt-4 mb-4 h-px w-28 bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent" />
+          <p className="mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--txs)]">
+            Choose a prompt and let the AI select the optimal project, or force an override to browse all work.
           </p>
         </motion.div>
 

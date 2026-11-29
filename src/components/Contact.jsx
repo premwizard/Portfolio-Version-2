@@ -174,18 +174,19 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 px-6 relative z-10">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
+    <section id="contact" className="relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip bg-transparent">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-12 sm:mb-14">
           <motion.h2
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-3xl md:text-5xl font-bold mb-4 text-[var(--tx)]"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--tx)]"
           >
             Get in <span className="text-primary italic font-serif text-glow">Touch</span>
           </motion.h2>
-          <p className="text-[var(--txs)] max-w-2xl mx-auto leading-relaxed text-sm md:text-base">
+          <div className="mx-auto mt-4 mb-4 h-px w-28 bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent" />
+          <p className="text-[var(--txs)] max-w-2xl mx-auto leading-relaxed text-sm sm:text-base">
             Experience a terminal-inspired contact flow for instant context, quick replies, and seamless email delivery.
           </p>
         </div>
@@ -194,7 +195,7 @@ const Contact = () => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="glass-card relative overflow-hidden rounded-[28px] border border-[var(--border2)] bg-[var(--surf)]/95"
+          className="glass-card relative max-w-5xl mx-auto overflow-hidden rounded-3xl border border-[var(--border2)] bg-[var(--surf)]/90"
         >
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
           <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)] backdrop-blur-xl">

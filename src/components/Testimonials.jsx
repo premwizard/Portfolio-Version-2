@@ -4,6 +4,7 @@ import { supabase, isSupabaseReachable, markSupabaseNetworkError } from '../lib/
 import { FaQuoteLeft, FaStar, FaLinkedin } from 'react-icons/fa';
 import Avatar from './Avatar';
 import DepthCarousel from './DepthCarousel';
+import SpecularButton from './SpecularButton';
 
 const formatLinkedinUrl = (url) => {
   if (!url) return '';
@@ -136,17 +137,27 @@ const Testimonials = () => {
 
   if (testimonials.length === 0) {
     return (
-      <section id="testimonials" className="py-20 px-4 md:px-8 max-w-7xl mx-auto text-center relative z-10 text-[var(--tx)]">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-[var(--tx)]">
-          Testimonials
-        </h2>
-        <p className="text-lg mb-8 text-[var(--txs)]">Be the first to leave a review!</p>
-        <button
-          onClick={() => navigate('/review')}
-          className="px-8 py-4 rounded-xl font-bold text-[var(--tx-on-acc)] bg-[var(--acc)] hover:scale-105 transition-transform shadow-[0_0_20px_var(--border2)]"
-        >
-          Write a Review
-        </button>
+      <section id="testimonials" className="relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip bg-transparent text-center text-[var(--tx)]">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--tx)]">
+            Client <span className="text-primary italic font-serif text-glow">Testimonials</span>
+          </h2>
+          <div className="mx-auto mt-4 mb-4 h-px w-28 bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent" />
+          <p className="text-sm sm:text-base mb-8 text-[var(--txs)]">Be the first to leave a review!</p>
+          <SpecularButton
+            onClick={() => navigate('/review')}
+            size="md"
+            radius={12}
+            tint="var(--acc)"
+            tintOpacity={1}
+            textColor="var(--tx-on-acc)"
+            lineColor="var(--tx)"
+            baseColor="var(--acc2)"
+            className="px-8 py-4 font-bold shadow-[0_0_20px_var(--border2)]"
+          >
+            Write a Review
+          </SpecularButton>
+        </div>
       </section>
     );
   }
@@ -154,16 +165,18 @@ const Testimonials = () => {
   return (
     <section
       id="testimonials"
-      className="py-20 px-4 md:px-8 max-w-7xl mx-auto relative z-10 text-[var(--tx)]"
+      className="relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip bg-transparent text-[var(--tx)]"
     >
-      <div className="text-center mb-8">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-[var(--tx)]">
-          Testimonials
-        </h2>
-        <p className="text-lg text-[var(--txs)]">
-          What others say about working with me
-        </p>
-      </div>
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-10 sm:mb-12">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--tx)]">
+            Client <span className="text-primary italic font-serif text-glow">Testimonials</span>
+          </h2>
+          <div className="mx-auto mt-4 mb-4 h-px w-28 bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent" />
+          <p className="mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--txs)]">
+            What others say about working with me
+          </p>
+        </div>
 
       {/* Stacked 3D DepthCarousel (Testimonial text inside card) */}
       <div className="relative w-full h-[560px] sm:h-[600px]">
@@ -227,12 +240,28 @@ const Testimonials = () => {
           </div>
         )}
 
-        <button
+        <SpecularButton
           onClick={() => navigate('/review')}
-          className="px-8 py-4 rounded-xl font-bold text-[var(--tx-on-acc)] bg-[var(--acc)] hover:scale-105 transition-transform shadow-[0_0_20px_var(--border2)]"
+          size="md"
+          radius={12}
+          tint="var(--acc)"
+          tintOpacity={1}
+          textColor="var(--tx-on-acc)"
+          lineColor="var(--tx)"
+          baseColor="var(--acc2)"
+          intensity={1}
+          idleIntensity={0.35}
+          shineSize={10}
+          shineFade={34}
+          thickness={1.2}
+          glow={1}
+          followMouse
+          proximity={250}
+          className="px-8 py-4 font-bold shadow-[0_0_20px_var(--border2)]"
         >
           Worked with me? Share Your Experience
-        </button>
+        </SpecularButton>
+      </div>
       </div>
     </section>
   );

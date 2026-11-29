@@ -590,13 +590,11 @@ const Certificates = () => {
   return (
     <section
       id="certificates"
-      className="relative z-10 overflow-hidden bg-transparent py-20 px-4 sm:px-6 lg:py-24"
+      className="relative z-10 overflow-x-clip bg-transparent py-20 sm:py-24 px-4 sm:px-6 lg:px-8"
     >
-      <div className="pointer-events-none absolute inset-0 opacity-[0.07]">
+      <div className="pointer-events-none absolute inset-0 opacity-[0.05]">
         <Crown className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 text-platinum" />
       </div>
-      <div className="pointer-events-none absolute left-10 top-20 h-40 w-40 rounded-full bg-[var(--acc)]/10 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-24 right-10 h-36 w-36 rounded-full bg-[var(--acc2)]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl">
         <motion.div
@@ -604,13 +602,13 @@ const Certificates = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.75 }}
-          className="mb-10 text-center lg:mb-12"
+          className="mb-12 sm:mb-14 text-center"
         >
-          <h2 className="mb-4 font-serif text-3xl font-bold italic text-[var(--tx)] sm:text-4xl md:text-5xl">
-            Achievement <span className="text-[var(--acc)]">Chess Board</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--tx)]">
+            Achievement <span className="text-primary italic font-serif text-glow">Chess Board</span>
           </h2>
-          <div className="mx-auto mb-6 h-px w-28 bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent" />
-          <p className="mx-auto max-w-2xl text-sm text-[var(--tx)]/55 sm:text-base">
+          <div className="mx-auto mt-4 mb-4 h-px w-28 bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent" />
+          <p className="mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--txs)]">
             Each piece is a credential. Hover to lift and reveal the court dossier; click to flip
             and read the decree on the underside. Conquer the board.
           </p>

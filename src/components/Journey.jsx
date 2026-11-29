@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import SpecularButton from './SpecularButton';
 
 /* ─────────────────────────  DATA  ───────────────────────── */
 const experienceData = [
@@ -156,16 +157,28 @@ const BookSpine = () => (
 /* ───────────────────  NAVIGATION BUTTONS  ───────────────── */
 const NavigationButtons = ({ currentChapter, totalChapters, onPrev, onNext }) => (
   <div className="flex items-center justify-center gap-8 mt-8">
-    <motion.button
+    <SpecularButton
       onClick={onPrev}
       disabled={currentChapter === 1}
-      className="group relative px-6 py-3 bg-primary/10 border border-primary/30 rounded-lg text-primary hover:bg-primary/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
+      size="sm"
+      radius={10}
+      tint="var(--acc)"
+      tintOpacity={0.1}
+      textColor="var(--acc)"
+      lineColor="var(--acc)"
+      baseColor="var(--acc2)"
+      intensity={1}
+      idleIntensity={0.35}
+      shineSize={10}
+      shineFade={34}
+      thickness={1.2}
+      glow={1}
+      followMouse
+      proximity={250}
+      className="px-6 py-3"
     >
       <span className="font-serif italic text-sm">Previous Chapter</span>
-      <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-    </motion.button>
+    </SpecularButton>
 
     <div className="flex items-center gap-2">
       {Array.from({ length: totalChapters }, (_, i) => (
@@ -177,16 +190,28 @@ const NavigationButtons = ({ currentChapter, totalChapters, onPrev, onNext }) =>
       ))}
     </div>
 
-    <motion.button
+    <SpecularButton
       onClick={onNext}
       disabled={currentChapter === totalChapters}
-      className="group relative px-6 py-3 bg-primary/10 border border-primary/30 rounded-lg text-primary hover:bg-primary/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
+      size="sm"
+      radius={10}
+      tint="var(--acc)"
+      tintOpacity={0.1}
+      textColor="var(--acc)"
+      lineColor="var(--acc)"
+      baseColor="var(--acc2)"
+      intensity={1}
+      idleIntensity={0.35}
+      shineSize={10}
+      shineFade={34}
+      thickness={1.2}
+      glow={1}
+      followMouse
+      proximity={250}
+      className="px-6 py-3"
     >
       <span className="font-serif italic text-sm">Next Chapter</span>
-      <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-transparent to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-    </motion.button>
+    </SpecularButton>
   </div>
 );
 
@@ -233,12 +258,7 @@ const Journey = () => {
   };
 
   return (
-    <section id="journey" className="relative z-10 py-24 px-6">
-      {/* Background effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/95 to-background/90" />
-      <div className="absolute left-1/4 top-1/4 -z-10 h-96 w-96 rounded-full bg-primary/[0.04] blur-[120px]" />
-      <div className="absolute right-1/4 bottom-1/4 -z-10 h-80 w-80 rounded-full bg-warm/[0.04] blur-[100px]" />
-
+    <section id="journey" className="relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip bg-transparent">
       <div className="w-full max-w-7xl mx-auto">
         {/* Section header */}
         <motion.div
@@ -246,16 +266,16 @@ const Journey = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16 relative z-30"
+          className="text-center mb-12 sm:mb-14 relative"
         >
-          <h2 className="text-4xl md:text-6xl font-bold mb-4 text-[var(--tx)]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--tx)]">
             My{' '}
             <span className="font-serif italic text-primary text-glow">
               Journey
             </span>
           </h2>
-          <div className="mx-auto h-[1px] w-32 bg-primary mb-4" />
-          <p className="mx-auto max-w-lg text-sm text-[var(--txs)] leading-relaxed">
+          <div className="mx-auto mt-4 mb-4 h-px w-28 bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent" />
+          <p className="mx-auto max-w-2xl text-sm sm:text-base text-[var(--txs)] leading-relaxed">
             An open book of experiences and education — each page a chapter in the story of growth and discovery.
           </p>
         </motion.div>
@@ -263,7 +283,7 @@ const Journey = () => {
         {/* Book container */}
         <div className="relative max-w-6xl mx-auto">
           <motion.div
-            className="relative z-10 shadow-2xl shadow-primary/20 rounded-2xl overflow-hidden md:shadow-2xl md:shadow-primary/20 md:rounded-2xl md:overflow-hidden"
+            className="relative z-10 rounded-3xl border border-[var(--border2)] bg-[var(--surf)]/85 backdrop-blur-md shadow-2xl shadow-primary/15 overflow-hidden"
             style={{ height: 'auto' }}
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}

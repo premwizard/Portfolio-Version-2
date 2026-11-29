@@ -41,7 +41,7 @@ const Portfolio = ({ visitorCount }) => (
       </Suspense>
     </main>
 
-    <footer className="bg-[var(--bg)] border-t border-[var(--acc)]/15 mt-20">
+    <footer className="bg-[var(--bg)]/60 backdrop-blur-md border-t border-[var(--acc)]/15 mt-20">
       <div className="h-px w-full bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent"></div>
       <motion.div
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
@@ -142,8 +142,8 @@ function App() {
     <div className="min-h-screen bg-background text-pearl relative selection:bg-primary/30 selection:text-pearl transition-colors duration-300">
       {effectsReady && (
         <Suspense fallback={null}>
-          <ParticleBackground />
           <ThreeLightning />
+          <ParticleBackground />
           <AudioToggle />
         </Suspense>
       )}
