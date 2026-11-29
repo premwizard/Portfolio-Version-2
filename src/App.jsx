@@ -1,11 +1,12 @@
-import React, { useState, useEffect, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import React, { useState, useEffect, useCallback, Suspense } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedinIn, FaYoutube, FaXTwitter } from 'react-icons/fa6';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import LoadingScreen from './components/LoadingScreen';
+import WelcomeRevealScreen from './components/WelcomeRevealScreen';
 import GalaxyBackground from './components/effects/GalaxyBackground';
 
 // Lazy loaded below-the-fold sections for faster initial load
@@ -103,7 +104,15 @@ const Portfolio = ({ visitorCount }) => (
 );
 
 function App() {
+  const location = useLocation();
+  const [introDone, setIntroDone] = useState(false);
   const [visitorCount, setVisitorCount] = useState(null);
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroDone(true);
+  }, []);
+
+  const showIntro = location.pathname === '/' && !introDone;
 
   useEffect(() => {
     window.history.scrollRestoration = 'manual';
@@ -137,6 +146,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-background text-pearl relative selection:bg-primary/30 selection:text-pearl transition-colors duration-300">
+      {showIntro && <WelcomeRevealScreen onComplete={handleIntroComplete} />}
       <GalaxyBackground />
       
       <div className="relative z-10">
