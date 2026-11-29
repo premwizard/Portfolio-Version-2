@@ -13,7 +13,7 @@
     --color-border: rgba(212, 150, 122, 0.14);
     --color-primary: #d4967a;
     --color-secondary: #b8ccd8;
-    --color-warm: #c8845e;
+    --color-warm: #e3b496;
     --color-text-primary: #f0ece8;
     --color-text-secondary: rgba(240, 236, 232, 0.78);
     --color-text-muted: rgba(240, 236, 232, 0.5);
@@ -37,20 +37,20 @@
   [data-theme="light"] {
     color-scheme: light;
 
-    --color-background: #faf6f0;
-    --color-surface: #f2e9de;
-    --color-border: rgba(181, 98, 42, 0.16);
-    --color-primary: #b5622a;
-    --color-secondary: #4a7a8a;
-    --color-warm: #9a5235;
-    --color-text-primary: #1a0e0a;
-    --color-text-secondary: #5a4035;
-    --color-text-muted: #876e5f;
+    --color-background: #f4f7fa;
+    --color-surface: #e9eff5;
+    --color-border: rgba(61, 109, 126, 0.16);
+    --color-primary: #3d6d7e;
+    --color-secondary: #6e9eb0;
+    --color-warm: #b07864;
+    --color-text-primary: #111822;
+    --color-text-secondary: #475569;
+    --color-text-muted: #6f8094;
 
     /* Short variable aliases for components */
     --bg: var(--color-background);
     --surf: var(--color-surface);
-    --surf2: #e9dccb;
+    --surf2: #dce5ee;
     --acc: var(--color-primary);
     --acc2: var(--color-warm);
     --pt: var(--color-secondary);
@@ -58,8 +58,8 @@
     --txs: var(--color-text-secondary);
     --txm: var(--color-text-muted);
     --border: var(--color-border);
-    --border2: rgba(181, 98, 42, 0.3);
-    --tx-on-acc: #faf6f0;
+    --border2: rgba(61, 109, 126, 0.3);
+    --tx-on-acc: #f4f7fa;
   }
 
   html {

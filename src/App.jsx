@@ -39,18 +39,22 @@ const Portfolio = ({ visitorCount }) => (
       </Suspense>
     </main>
 
-    <footer className="bg-[var(--bg)]/60 backdrop-blur-md border-t border-[var(--acc)]/15 mt-20">
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent"></div>
+    <footer
+      className="border-t backdrop-blur-md mt-10 transition-colors duration-300"
+      style={{
+        borderColor: 'var(--color-border)',
+        backgroundColor: 'color-mix(in srgb, var(--color-background) 90%, transparent)',
+      }}
+    >
       <motion.div
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
       >
         <div className="flex flex-col gap-4 items-center sm:flex-row sm:items-center sm:justify-between text-center sm:text-left">
           <div>
-            <div className="h-px w-16 bg-[var(--acc)]/20 mx-auto mb-4"></div>
-            <p className="text-[var(--acc)] text-sm mb-2">
+            <p className="text-[var(--acc)] text-sm mb-1.5">
               © {new Date().getFullYear()} Prem M. All rights reserved.
             </p>
             <p className="text-[var(--acc)] text-sm">
@@ -63,7 +67,7 @@ const Portfolio = ({ visitorCount }) => (
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="mt-6 inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[var(--acc)]/5 border border-[var(--acc)]/25 shadow-[0_0_15px_var(--border)] text-[var(--acc)] backdrop-blur-sm"
+                className="mt-4 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[var(--acc)]/5 border border-[var(--acc)]/25 shadow-[0_0_15px_var(--border)] text-[var(--acc)] backdrop-blur-sm"
               >
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--acc)] opacity-75"></span>
