@@ -88,12 +88,15 @@ const AdminTestimonials = () => {
   const filteredTestimonials = testimonials
     .filter(t => {
       if (activeTab !== 'all' && t.status !== activeTab) return false;
-      if (searchQuery && !t.name.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+      const q = searchQuery.trim().toLowerCase();
+      if (q && !(t.name || '').toLowerCase().includes(q)) return false;
       return true;
     })
     .sort((a, b) => {
-      if (sortBy === 'newest') return new Date(b.createdAt) - new Date(a.createdAt);
-      if (sortBy === 'oldest') return new Date(a.createdAt) - new Date(b.createdAt);
+      const timeA = new Date(a.created_at || a.createdAt || 0).getTime();
+      const timeB = new Date(b.created_at || b.createdAt || 0).getTime();
+      if (sortBy === 'newest') return timeB - timeA;
+      if (sortBy === 'oldest') return timeA - timeB;
       return 0;
     });
 
@@ -207,7 +210,9 @@ const AdminTestimonials = () => {
                     <div>
                       <h3 className="font-bold text-lg text-[var(--tx)]">{t.name}</h3>
                       <p className="text-sm text-[var(--txs)]">{t.role} {t.company && `• ${t.company}`}</p>
-                      <p className="text-xs text-[var(--txm)] mt-1">{new Date(t.createdAt).toLocaleDateString()}</p>
+                      <p className="text-xs text-[var(--txm)] mt-1">
+                        {new Date(t.created_at || t.createdAt || Date.now()).toLocaleDateString()}
+                      </p>
                     </div>
                     <span className={`text-xs px-3 py-1 rounded-full uppercase font-bold tracking-wider
                       ${t.status === 'approved' ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' :

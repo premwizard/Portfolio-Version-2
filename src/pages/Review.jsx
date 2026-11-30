@@ -4,6 +4,10 @@ import { useNavigate } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { supabase, isSupabaseReachable, markSupabaseNetworkError } from '../lib/supabase';
+import { sanitizeSingleLine, sanitizeMultiline, sanitizeLinkedinUrl } from '../utils/sanitize';
+
+const REVIEW_COOLDOWN_KEY = 'portfolio_last_review_ts';
+const REVIEW_COOLDOWN_MS = 60 * 1000;
 
 const Review = () => {
   const navigate = useNavigate();
@@ -22,19 +26,56 @@ const Review = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     if (!supabase || !isSupabaseReachable()) {
       toast.error('Review submission service is currently unavailable. Please try again later.');
       return;
     }
+
+    try {
+      const lastTs = Number(localStorage.getItem(REVIEW_COOLDOWN_KEY) || 0);
+      if (lastTs && Date.now() - lastTs < REVIEW_COOLDOWN_MS) {
+        toast.info('Please wait a minute before submitting another review.');
+        return;
+      }
+    } catch {
+      // Ignore storage access restrictions
+    }
+
+    const name = sanitizeSingleLine(formData.name, 80);
+    const role = sanitizeSingleLine(formData.role, 80);
+    const company = sanitizeSingleLine(formData.company, 80);
+    const feedback = sanitizeMultiline(formData.feedback, 1200);
+    const rawLinkedin = formData.linkedin.trim();
+    const linkedin = rawLinkedin ? sanitizeLinkedinUrl(rawLinkedin) : '';
+
+    if (name.length < 2) {
+      toast.error('Please enter your name (at least 2 characters).');
+      return;
+    }
+    if (role.length < 2) {
+      toast.error('Please enter your role or designation.');
+      return;
+    }
+    if (feedback.length < 10) {
+      toast.error('Please share at least 10 characters of feedback.');
+      return;
+    }
+    if (rawLinkedin && !linkedin) {
+      toast.error('Please enter a valid LinkedIn profile URL or handle.');
+      return;
+    }
+
     setIsSubmitting(true);
-    
+
     try {
       const { error } = await supabase.from('testimonials').insert([{
-        name: formData.name,
-        role: formData.role,
-        company: formData.company,
-        feedback: formData.feedback,
-        linkedin: formData.linkedin,
+        name,
+        role,
+        company,
+        feedback,
+        linkedin,
         rating: 5,
         status: 'pending'
       }]);
@@ -44,6 +85,12 @@ const Review = () => {
         throw error;
       }
 
+      try {
+        localStorage.setItem(REVIEW_COOLDOWN_KEY, String(Date.now()));
+      } catch {
+        // Ignore storage errors
+      }
+
       toast.success('Thank you! Your testimonial has been submitted and is pending review.');
       setFormData({ name: '', role: '', company: '', feedback: '', linkedin: '' });
       setTimeout(() => {
@@ -51,7 +98,7 @@ const Review = () => {
       }, 3000);
     } catch (error) {
       markSupabaseNetworkError(error);
-      toast.error(error.response?.data?.message || 'Something went wrong. Please try again later.');
+      toast.error('Something went wrong while submitting. Please try again later.');
     } finally {
       setIsSubmitting(false);
     }
@@ -91,6 +138,7 @@ const Review = () => {
                   id="name"
                   name="name"
                   required
+                  maxLength={80}
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Rahul Sharma"
@@ -104,6 +152,7 @@ const Review = () => {
                   id="role"
                   name="role"
                   required
+                  maxLength={80}
                   value={formData.role}
                   onChange={handleChange}
                   placeholder="Senior Frontend Developer"
@@ -119,6 +168,7 @@ const Review = () => {
                   type="text"
                   id="company"
                   name="company"
+                  maxLength={80}
                   value={formData.company}
                   onChange={handleChange}
                   placeholder="Google"
@@ -131,6 +181,7 @@ const Review = () => {
                   type="text"
                   id="linkedin"
                   name="linkedin"
+                  maxLength={200}
                   value={formData.linkedin}
                   onChange={handleChange}
                   placeholder="linkedin.com/in/yourname"
@@ -146,6 +197,7 @@ const Review = () => {
                 name="feedback"
                 required
                 rows="4"
+                maxLength={1200}
                 value={formData.feedback}
                 onChange={handleChange}
                 placeholder="Share your experience (2-5 sentences)..."

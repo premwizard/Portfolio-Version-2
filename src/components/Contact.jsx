@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import emailjs from 'emailjs-com';
+import { isValidEmail, sanitizeMultiline, sanitizeSingleLine } from '../utils/sanitize';
 
 const steps = [
   {
@@ -8,6 +9,7 @@ const steps = [
     label: 'Name',
     prompt: 'Welcome to Mission Control. First, what should I call you?',
     placeholder: 'Type your name…',
+    maxLength: 80,
     quickReplies: ['Client', 'Prospective Partner', 'Guest'],
   },
   {
@@ -15,12 +17,14 @@ const steps = [
     label: 'Email',
     prompt: 'Perfect. What email should I use to reach you?',
     placeholder: 'name@company.com',
+    maxLength: 120,
     quickReplies: ['contact@company.com', 'info@organization.com', 'support@business.com'],
   },
   {
     key: 'reason',
     label: 'Reason',
     prompt: 'What brings you here today? Select one.',
+    maxLength: 60,
     quickReplies: ['Collaboration', 'Employment Opportunity', 'Project Inquiry', 'Other'],
   },
   {
@@ -28,11 +32,13 @@ const steps = [
     label: 'Message',
     prompt: 'Awesome. Give me the quick brief for your message.',
     placeholder: 'Share your idea, timeline, or ask…',
+    maxLength: 1500,
     quickReplies: ['Regarding a product idea', 'Assistance with a launch', 'Discussion about an opportunity'],
   },
 ];
 
-const validateEmail = (value) => /^\S+@\S+\.\S+$/.test(value);
+const CONTACT_COOLDOWN_KEY = 'portfolio_last_contact_ts';
+const CONTACT_COOLDOWN_MS = 60 * 1000;
 
 const Contact = () => {
   const [stepIndex, setStepIndex] = useState(0);
@@ -42,6 +48,7 @@ const Contact = () => {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const inputRef = useRef(null);
+  const sentOnceRef = useRef(false);
   const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
   const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
   const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
@@ -70,50 +77,81 @@ const Contact = () => {
   }, [publicKey, serviceId, templateId]);
 
   useEffect(() => {
-    if (!isComplete) return;
+    if (!isComplete || sentOnceRef.current) return;
+    sentOnceRef.current = true;
 
-    const summaryMessage = `I received your message and am sending the details now. You asked to be contacted as ${responses.name}, via ${responses.email}, regarding ${responses.reason}.`;
-    setTimeout(() => {
+    const safeName = sanitizeSingleLine(responses.name, 80);
+    const safeEmail = sanitizeSingleLine(responses.email, 120);
+    const safeReason = sanitizeSingleLine(responses.reason, 60);
+    const safeMessage = sanitizeMultiline(responses.message, 1500);
+
+    const summaryMessage = `I received your message and am sending the details now. You asked to be contacted as ${safeName}, via ${safeEmail}, regarding ${safeReason}.`;
+    const timer = window.setTimeout(() => {
       setHistory((prev) => [...prev, { from: 'bot', text: summaryMessage }]);
       setStatus('sending');
     }, 0);
 
+    try {
+      const lastTs = Number(localStorage.getItem(CONTACT_COOLDOWN_KEY) || 0);
+      if (lastTs && Date.now() - lastTs < CONTACT_COOLDOWN_MS) {
+        window.setTimeout(() => {
+          setError('Please wait a minute before sending another message.');
+          setStatus('failed');
+        }, 0);
+        return () => window.clearTimeout(timer);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
     if (!serviceId || !templateId || !publicKey) {
-      setTimeout(() => {
-        setError('EmailJS is not configured. Add VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY to your env.');
+      window.setTimeout(() => {
+        setError('Contact delivery is temporarily unavailable. Please reach out via LinkedIn or GitHub.');
         setStatus('failed');
       }, 0);
-      return;
+      return () => window.clearTimeout(timer);
     }
 
     const templateParams = {
-      from_name: responses.name,
-      from_email: responses.email,
-      contact_reason: responses.reason,
-      message: responses.message,
+      from_name: safeName,
+      from_email: safeEmail,
+      contact_reason: safeReason,
+      message: safeMessage,
     };
 
     emailjs
       .send(serviceId, templateId, templateParams, publicKey)
       .then(() => {
+        try {
+          localStorage.setItem(CONTACT_COOLDOWN_KEY, String(Date.now()));
+        } catch {
+          // Ignore storage errors
+        }
         setStatus('sent');
         setHistory((prev) => [
           ...prev,
           {
             from: 'bot',
-            text: `Mission accomplished. Your note is on route. I’ll reply to ${responses.email} shortly.`,
+            text: `Mission accomplished. Your note is on route. I’ll reply to ${safeEmail} shortly.`,
           },
         ]);
       })
-      .catch((sendError) => {
-        console.error(sendError);
-        setError('There was an issue sending your note. Please try again or email contact@ironcrown.dev directly.');
+      .catch(() => {
+        setError('Unable to send your note right now. Please try again later or reach out via LinkedIn.');
         setStatus('failed');
       });
-  }, [isComplete]);
+
+    return () => window.clearTimeout(timer);
+  }, [isComplete, publicKey, responses, serviceId, templateId]);
 
   const handleUserSubmit = (answer) => {
-    const value = answer?.trim() || inputValue.trim();
+    if (!currentStep) return;
+    const raw = answer ?? inputValue;
+    const value =
+      currentStep.key === 'message'
+        ? sanitizeMultiline(raw, currentStep.maxLength)
+        : sanitizeSingleLine(raw, currentStep.maxLength);
+
     if (!value) {
       setError('Please enter a response to continue.');
       return;
@@ -152,7 +190,7 @@ const Contact = () => {
   const submitCurrentStep = () => {
     if (!currentStep) return;
 
-    if (currentStep.key === 'email' && inputValue && !validateEmail(inputValue)) {
+    if (currentStep.key === 'email' && inputValue && !isValidEmail(inputValue)) {
       setError('Please enter a valid email address.');
       return;
     }
@@ -270,6 +308,7 @@ const Contact = () => {
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                     <input
                       ref={inputRef}
+                      maxLength={currentStep?.maxLength || 200}
                       value={inputValue}
                       onChange={(event) => setInputValue(event.target.value)}
                       onKeyDown={(event) => {

@@ -14,22 +14,28 @@ CREATE TABLE testimonials (
 -- Enable Row Level Security (RLS)
 ALTER TABLE testimonials ENABLE ROW LEVEL SECURITY;
 
--- 1. Policy: Anyone can insert a testimonial (status will default to pending)
+-- 1. Policy: Anyone can submit a pending testimonial within safe length bounds
 CREATE POLICY "Enable insert access for all users" ON testimonials
   FOR INSERT
-  WITH CHECK (true);
+  WITH CHECK (
+    status = 'pending'
+    AND char_length(name) BETWEEN 2 AND 80
+    AND char_length(role) BETWEEN 2 AND 80
+    AND char_length(feedback) BETWEEN 10 AND 1200
+    AND (linkedin IS NULL OR char_length(linkedin) <= 220)
+  );
 
 -- 2. Policy: Anyone can read approved testimonials
 CREATE POLICY "Enable read access for approved testimonials" ON testimonials
   FOR SELECT
   USING (status = 'approved');
 
--- 3. Policy: Admin/Full access for all operations (for simplicity as requested)
--- If you want to lock this down to an authenticated admin, you would change `true` to `auth.uid() = 'your_admin_user_id'`
+-- 3. Policy: Restrict admin mutations to authenticated admin role/user in production
+-- Replace `auth.role() = 'authenticated'` with your specific admin UID check (`auth.uid() = '<admin-uuid>'`)
 CREATE POLICY "Enable full access for admins" ON testimonials
   FOR ALL
-  USING (true)
-  WITH CHECK (true);
+  USING (auth.role() = 'authenticated')
+  WITH CHECK (auth.role() = 'authenticated');
 
 
 -- ==========================================

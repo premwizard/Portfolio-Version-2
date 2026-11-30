@@ -1,22 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase, isSupabaseReachable, markSupabaseNetworkError } from '../lib/supabase';
+import { sanitizeLinkedinUrl } from '../utils/sanitize';
 import { FaQuoteLeft, FaStar, FaLinkedin } from 'react-icons/fa';
 import Avatar from './Avatar';
 import DepthCarousel from './DepthCarousel';
 import SpecularButton from './SpecularButton';
-
-const formatLinkedinUrl = (url) => {
-  if (!url) return '';
-  const cleaned = url.trim();
-  if (cleaned.startsWith('http://') || cleaned.startsWith('https://')) {
-    return cleaned;
-  }
-  if (cleaned.startsWith('linkedin.com') || cleaned.startsWith('www.linkedin.com')) {
-    return `https://${cleaned}`;
-  }
-  return `https://www.linkedin.com/in/${cleaned}`;
-};
 
 const Testimonials = () => {
   const navigate = useNavigate();
@@ -47,7 +36,7 @@ const Testimonials = () => {
     try {
       const { data, error } = await supabase
         .from('testimonials')
-        .select('*')
+        .select('id, name, role, company, feedback, linkedin, rating, created_at')
         .eq('status', 'approved')
         .order('created_at', { ascending: false });
 
@@ -216,18 +205,22 @@ const Testimonials = () => {
                   <h4 className="text-lg sm:text-xl font-bold tracking-wide text-[var(--tx)]">
                     {currentTestimonial.name}
                   </h4>
-                  {currentTestimonial.linkedin && (
-                    <a
-                      href={formatLinkedinUrl(currentTestimonial.linkedin)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border2)] text-[var(--acc)] bg-[var(--acc)]/10 transition-transform hover:scale-105"
-                      aria-label={`${currentTestimonial.name}'s LinkedIn`}
-                    >
-                      <FaLinkedin className="text-sm" />
-                      <span>LinkedIn</span>
-                    </a>
-                  )}
+                  {(() => {
+                    const safeLinkedin = sanitizeLinkedinUrl(currentTestimonial.linkedin);
+                    if (!safeLinkedin) return null;
+                    return (
+                      <a
+                        href={safeLinkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border2)] text-[var(--acc)] bg-[var(--acc)]/10 transition-transform hover:scale-105"
+                        aria-label={`${currentTestimonial.name}'s LinkedIn`}
+                      >
+                        <FaLinkedin className="text-sm" />
+                        <span>LinkedIn</span>
+                      </a>
+                    );
+                  })()}
                 </div>
                 {(currentTestimonial.role || currentTestimonial.company) && (
                   <p className="text-sm tracking-wide mt-0.5 text-[var(--txs)]">

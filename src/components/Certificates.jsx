@@ -95,7 +95,7 @@ const CERTIFICATE_PIECES = [
     title: 'Cloud Computing',
     issuer: 'NPTEL',
     date: 'OCT 2024',
-    link: '/certificates/CLOUD COMMPUTING.jpg',
+    link: '/certificates/CLOUD  COMMPUTING.jpg',
     image: '/certificates/CLOUD  COMMPUTING.jpg',
     category: 'Cloud',
     description: 'Cloud architecture, services, and enterprise deployment.',
@@ -714,6 +714,7 @@ const Certificates = () => {
                         alt=""
                         className="aspect-video w-full object-cover"
                         loading="lazy"
+                        decoding="async"
                       />
                     </div>
                     <p className="mb-6 text-sm leading-relaxed text-[var(--tx)]/70">
@@ -785,6 +786,7 @@ const Certificates = () => {
                 alt=""
                 className="mb-4 max-h-48 w-full rounded-xl object-cover"
                 loading="lazy"
+                decoding="async"
               />
               <p className="mb-2 text-sm text-[var(--pt)]">
                 {(pinnedCert || hoveredCert).issuer} · {(pinnedCert || hoveredCert).date}

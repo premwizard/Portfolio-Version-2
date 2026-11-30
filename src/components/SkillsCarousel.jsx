@@ -3,30 +3,18 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import {
-  SiHtml5, SiJavascript, SiReact, SiNodedotjs, SiTailwindcss, SiBootstrap, SiExpress, SiDjango, SiFlask, 
-  SiPython, SiJupyter, SiNumpy, SiPandas, SiScikitlearn, SiOpenai, SiOllama, 
+  SiHtml5, SiJavascript, SiReact, SiNodedotjs, SiTailwindcss, SiBootstrap, SiExpress, SiDjango, SiFlask,
+  SiPython, SiNumpy, SiPandas, SiScikitlearn, SiOpenai, SiOllama,
   SiMongodb, SiMysql, SiSqlite, SiFirebase,
-  SiGithub, SiPycharm, SiSpyderide, SiAndroidstudio, 
-  SiCanva, SiFigma, SiLangchain,
-  SiTypescript,
-  SiNextdotjs,
-  SiPostgresql,
-  SiNginx,
-  SiClockify,
-  SiSocketdotio,
-  SiJsonwebtokens,
-  SiPinetwork,
-  SiApachekafka,
-  SiSupabase,
-  SiRedux,
-  SiPostman
+  SiGithub, SiCanva, SiFigma, SiLangchain,
+  SiTypescript, SiNextdotjs, SiPostgresql, SiNginx,
+  SiSocketdotio, SiJsonwebtokens, SiSupabase, SiRedux, SiPostman
 } from "react-icons/si";
 
 import { FaAws, FaChartLine, FaCss3Alt } from "react-icons/fa";
-import { VscAzure, VscVscode } from "react-icons/vsc";
+import { VscAzure } from "react-icons/vsc";
 import { MdCloud } from 'react-icons/md';
-import { TfiMicrosoftAlt } from "react-icons/tfi";
-import { Camera, Image } from 'react-feather';
+import { Camera } from 'lucide-react';
 import { BiBarChartAlt2, BiChart } from 'react-icons/bi';
 
 import 'swiper/css';

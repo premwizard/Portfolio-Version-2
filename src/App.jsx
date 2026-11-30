@@ -7,7 +7,9 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import LoadingScreen from './components/LoadingScreen';
 import WelcomeRevealScreen from './components/WelcomeRevealScreen';
+import ErrorBoundary from './components/ErrorBoundary';
 import GalaxyBackground from './components/effects/GalaxyBackground';
+import ErrorPage from './pages/ErrorPage';
 
 // Lazy loaded below-the-fold sections for faster initial load
 const About = React.lazy(() => import('./components/About'));
@@ -150,13 +152,16 @@ function App() {
       <GalaxyBackground />
       
       <div className="relative z-10">
-        <Suspense fallback={<LoadingScreen isLoading />}>
-          <Routes>
-            <Route path="/" element={<Portfolio visitorCount={visitorCount} />} />
-            <Route path="/review" element={<Review />} />
-            <Route path="/admin/testimonials" element={<AdminTestimonials />} />
-          </Routes>
-        </Suspense>
+        <ErrorBoundary>
+          <Suspense fallback={<LoadingScreen isLoading />}>
+            <Routes>
+              <Route path="/" element={<Portfolio visitorCount={visitorCount} />} />
+              <Route path="/review" element={<Review />} />
+              <Route path="/admin/testimonials" element={<AdminTestimonials />} />
+              <Route path="*" element={<ErrorPage statusCode="404" />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
       </div>
     </div>
   );
