@@ -270,6 +270,10 @@ const HeroIllustration = () => {
       }
 
       // Click / selection shockwave pulse
+      if (state.pulsePending) {
+        state.pulsePending = false;
+        state.pulseAt = now;
+      }
       let pulse = 0;
       let pulseRaw = 0;
       if (state.pulseAt >= 0) {
@@ -651,7 +655,7 @@ const HeroIllustration = () => {
       } else {
         state.velY += 0.032;
       }
-      state.pulseAt = performance.now();
+      state.pulsePending = true;
     }
     state.dragging = false;
     setIsDragging(false);
@@ -667,10 +671,10 @@ const HeroIllustration = () => {
     setHoveringNode(false);
   };
 
-  const selectPillar = (id) => {
+  const selectPillar = useCallback((id) => {
     setSelectedId((prev) => (prev === id ? null : id));
-    interactionRef.current.pulseAt = performance.now();
-  };
+    interactionRef.current.pulsePending = true;
+  }, []);
 
   return (
     <div
