@@ -117,7 +117,7 @@ const ThemeToggle = () => {
               key={i}
               className="absolute rounded-full"
               style={{
-                left: s.x + 22,
+                left: s.x - 2, // left half: the moon knob sits on the right in dark mode
                 top: s.y - 2,
                 width: s.s,
                 height: s.s,

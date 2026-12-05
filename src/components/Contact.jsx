@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { m } from 'framer-motion';
+import { m, useMotionValue, useSpring } from 'framer-motion';
 import emailjs from 'emailjs-com';
 import { isValidEmail, sanitizeMultiline, sanitizeSingleLine } from '../utils/sanitize';
 
@@ -49,6 +49,31 @@ const Contact = () => {
   const [error, setError] = useState('');
   const inputRef = useRef(null);
   const sentOnceRef = useRef(false);
+
+  // 3D tilt + pointer-following specular highlight for the liquid glass card
+  const cardRef = useRef(null);
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const tiltSpring = { stiffness: 150, damping: 20, mass: 0.6 };
+  const rotateX = useSpring(tiltX, tiltSpring);
+  const rotateY = useSpring(tiltY, tiltSpring);
+  const handleCardMove = (e) => {
+    const el = cardRef.current;
+    if (!el || e.pointerType === 'touch') return;
+    const r = el.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width;
+    const ny = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', `${nx * 100}%`);
+    el.style.setProperty('--my', `${ny * 100}%`);
+    el.style.setProperty('--glow', '1');
+    tiltY.set((nx - 0.5) * 6); // degrees — subtle, it's a form
+    tiltX.set((0.5 - ny) * 5);
+  };
+  const handleCardLeave = () => {
+    cardRef.current?.style.setProperty('--glow', '0');
+    tiltX.set(0);
+    tiltY.set(0);
+  };
   const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
   const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
   const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
@@ -229,14 +254,18 @@ const Contact = () => {
           </p>
         </div>
 
+        <div className="relative mx-auto max-w-5xl" style={{ perspective: 1400 }}>
         <m.div
+          ref={cardRef}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="glass-card relative max-w-5xl mx-auto overflow-hidden rounded-3xl border border-[var(--border2)] bg-[var(--surf)]/90"
+          onPointerMove={handleCardMove}
+          onPointerLeave={handleCardLeave}
+          style={{ rotateX, rotateY, transformPerspective: 1400 }}
+          className="liquid-glass relative overflow-hidden rounded-[2rem]"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
-          <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)] backdrop-blur-xl">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-[color-mix(in_srgb,var(--tx)_8%,transparent)]">
 
             <div className="flex items-center gap-2">
             </div>
@@ -272,10 +301,8 @@ const Contact = () => {
                   className={`max-w-3xl ${item.from === 'bot' ? 'self-start' : 'self-end'} flex flex-col gap-2`}
                 >
                   <div
-                    className={`rounded-3xl border px-4 py-3 text-sm leading-relaxed shadow-sm ${
-                      item.from === 'bot'
-                        ? 'bg-[var(--surf2)]/80 border-[var(--border)] text-[var(--tx)]'
-                        : 'bg-primary/15 border-primary/30 text-[var(--tx)]'
+                    className={`liquid-glass-inner rounded-3xl px-4 py-3 text-sm leading-relaxed text-[var(--tx)] ${
+                      item.from === 'bot' ? '' : 'liquid-glass-inner--accent'
                     }`}
                   >
                     {item.text}
@@ -292,7 +319,7 @@ const Contact = () => {
                       key={reply}
                       type="button"
                       onClick={() => handleQuickReply(reply)}
-                      className="rounded-2xl border border-[var(--border)] bg-[var(--surf2)]/60 px-4 py-3 text-left text-sm text-[var(--txs)] transition hover:border-primary/40 hover:bg-primary/10 hover:text-[var(--tx)]"
+                      className="liquid-glass-inner liquid-glass-btn rounded-2xl px-4 py-3 text-left text-sm text-[var(--txs)] hover:text-[var(--tx)]"
                     >
                       {reply}
                     </button>
@@ -301,7 +328,7 @@ const Contact = () => {
               ) : null}
 
               {!isComplete ? (
-                <div className="w-full rounded-3xl border border-[var(--border)] bg-[var(--surf2)]/70 p-4 shadow-[inset_0_0_30px_rgba(0,0,0,0.08)]">
+                <div className="liquid-glass-inner w-full rounded-3xl p-4">
                   <label className="mb-2 block text-xs uppercase tracking-[0.35em] text-[var(--txm)]">
                     {currentStep?.label}
                   </label>
@@ -317,7 +344,7 @@ const Contact = () => {
                           submitCurrentStep();
                         }
                       }}
-                      className="flex-1 rounded-2xl border border-[var(--border2)] bg-[var(--bg)]/60 px-4 py-3 text-[var(--tx)] outline-none transition focus:border-primary/60 focus:ring-1 focus:ring-primary/30"
+                      className="flex-1 rounded-2xl border border-[color-mix(in_srgb,var(--tx)_12%,transparent)] bg-[color-mix(in_srgb,var(--bg)_45%,transparent)] px-4 py-3 text-[var(--tx)] shadow-[inset_0_2px_8px_rgba(0,0,0,0.25)] outline-none transition placeholder:text-[var(--txm)] focus:border-primary/60 focus:ring-2 focus:ring-primary/25"
                       placeholder={currentStep?.placeholder || 'Type your answer…'}
                       disabled={status === 'sending'}
                     />
@@ -325,7 +352,7 @@ const Contact = () => {
                       type="button"
                       onClick={submitCurrentStep}
                       disabled={status === 'sending'}
-                      className="inline-flex items-center justify-center whitespace-nowrap rounded-2xl bg-gradient-to-r from-primary to-warm px-5 py-3 text-sm font-semibold text-[var(--tx-on-acc)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex items-center justify-center whitespace-nowrap rounded-2xl bg-gradient-to-br from-warm via-primary to-primary px-6 py-3 text-sm font-semibold text-[var(--tx-on-acc)] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-2px_6px_rgba(0,0,0,0.2),0_10px_24px_-10px_var(--acc)] transition hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Next
                     </button>
@@ -333,22 +360,22 @@ const Contact = () => {
                   <div className="mt-3 h-4 text-xs text-[var(--acc)] min-h-[1rem]">{error || 'Use the quick replies for a faster start.'}</div>
                 </div>
               ) : (
-                <div className="rounded-3xl border border-[var(--border)] bg-[var(--surf2)]/80 p-6 text-sm text-[var(--txs)]">
+                <div className="liquid-glass-inner rounded-3xl p-6 text-sm text-[var(--txs)]">
                   <div className="mb-4 text-[var(--tx)] font-medium">Conversation summary</div>
                   <div className="space-y-3">
-                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/50 p-4">
+                    <div className="liquid-glass-inner rounded-2xl p-4">
                       <p className="text-[var(--txm)] text-sm">Name</p>
                       <p className="mt-1 font-medium text-[var(--tx)]">{responses.name}</p>
                     </div>
-                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/50 p-4">
+                    <div className="liquid-glass-inner rounded-2xl p-4">
                       <p className="text-[var(--txm)] text-sm">Email</p>
                       <p className="mt-1 font-medium text-[var(--tx)]">{responses.email}</p>
                     </div>
-                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/50 p-4">
+                    <div className="liquid-glass-inner rounded-2xl p-4">
                       <p className="text-[var(--txm)] text-sm">Reason</p>
                       <p className="mt-1 font-medium text-[var(--tx)]">{responses.reason}</p>
                     </div>
-                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/50 p-4">
+                    <div className="liquid-glass-inner rounded-2xl p-4">
                       <p className="text-[var(--txm)] text-sm">Message</p>
                       <p className="mt-1 font-medium text-[var(--tx)]">{responses.message}</p>
                     </div>
@@ -363,6 +390,7 @@ const Contact = () => {
             </div>
           </div>
         </m.div>
+        </div>
       </div>
     </section>
   );

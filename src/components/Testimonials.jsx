@@ -135,7 +135,7 @@ const Testimonials = () => {
       <section id="testimonials" className="relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip bg-transparent text-center text-[var(--tx)]">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--tx)]">
-            Client <span className="text-primary italic font-serif text-glow">Testimonials</span>
+             <span className="text-primary italic font-serif text-glow">Testimonials</span>
           </h2>
           <div className="mx-auto mt-4 mb-4 h-px w-28 bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent" />
           <p className="text-sm sm:text-base mb-8 text-[var(--txs)]">Be the first to leave a review!</p>
@@ -165,7 +165,7 @@ const Testimonials = () => {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-10 sm:mb-12">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--tx)]">
-            Client <span className="text-primary italic font-serif text-glow">Testimonials</span>
+            <span className="text-primary italic font-serif text-glow">Testimonials</span>
           </h2>
           <div className="mx-auto mt-4 mb-4 h-px w-28 bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent" />
           <p className="mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--txs)]">

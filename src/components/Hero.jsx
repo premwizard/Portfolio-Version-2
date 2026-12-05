@@ -20,7 +20,7 @@ const EASE = [0.16, 1, 0.3, 1];
 const Caret = ({ visible, typing }) => (
   <span
     aria-hidden="true"
-    className={`hero-caret ${typing ? '' : 'hero-caret--blink'}`}
+    className={`hero-caret ${visible && !typing ? 'hero-caret--blink' : ''}`}
     style={{ opacity: visible ? undefined : 0 }}
   />
 );
@@ -179,10 +179,36 @@ const Hero = () => {
               {/* invisible copy reserves the final size, so nothing shifts while typing */}
               <span aria-hidden="true" className="relative inline-block whitespace-nowrap">
                 <span className="invisible">{FULL_NAME}</span>
-                <span className="absolute left-0 top-0 text-[var(--acc)] text-glow">
+                <span className={`hero-name absolute left-0 top-0 ${nameDone ? 'hero-name--shine' : ''}`}>
                   {name}
                   <Caret visible={!nameDone} typing={typing && !nameDone} />
                 </span>
+                {/* brush-stroke underline that draws itself once the name is typed */}
+                <svg
+                  className="pointer-events-none absolute -bottom-[0.24em] left-0 h-[0.28em] w-full overflow-visible"
+                  viewBox="0 0 400 20"
+                  preserveAspectRatio="none"
+                >
+                  <defs>
+                    <linearGradient id="hero-underline" x1="0" x2="1">
+                      <stop offset="0%" stopColor="var(--acc)" stopOpacity="0.2" />
+                      <stop offset="45%" stopColor="var(--acc2)" />
+                      <stop offset="100%" stopColor="var(--acc)" stopOpacity="0.15" />
+                    </linearGradient>
+                  </defs>
+                  <m.path
+                    d="M4 14 C 90 5, 230 3, 396 9"
+                    fill="none"
+                    stroke="url(#hero-underline)"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={nameDone ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+                    transition={{ duration: 0.9, ease: EASE }}
+                    style={{ filter: 'drop-shadow(0 0 6px color-mix(in srgb, var(--acc2) 70%, transparent))' }}
+                  />
+                </svg>
               </span>
             </m.h1>
           </div>
