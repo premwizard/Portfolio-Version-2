@@ -114,8 +114,6 @@ function buildStars(n) {
   }));
 }
 
-const ROLES = ['AI Product Engineer', 'Full Stack Developer', 'UI/UX Designer'];
-
 export default function WelcomeReveal3D({ onComplete, onRevealStart }) {
   const reduced = prefersReducedMotion();
   const [phase, setPhase] = useState(reduced ? 'ready' : 'loading');
@@ -441,26 +439,8 @@ export default function WelcomeReveal3D({ onComplete, onRevealStart }) {
     [onRevealStart]
   );
 
-  // HUD: live clock + rotating role
-  const coordsRef = useRef(null);
-  const [clock, setClock] = useState(() => new Date());
-  const [roleIdx, setRoleIdx] = useState(0);
-  useEffect(() => {
-    const a = setInterval(() => setClock(new Date()), 1000);
-    const b = setInterval(() => setRoleIdx((i) => (i + 1) % ROLES.length), 2200);
-    return () => {
-      clearInterval(a);
-      clearInterval(b);
-    };
-  }, []);
-
   const handlePointerMove = useCallback((e) => {
     const s = stateRef.current;
-    if (coordsRef.current) {
-      coordsRef.current.textContent = `X ${String(Math.round(e.clientX)).padStart(4, '0')} · Y ${String(
-        Math.round(e.clientY)
-      ).padStart(4, '0')}`;
-    }
     s.pointerX = e.clientX;
     s.pointerY = e.clientY;
     s.hasPointer = true;
@@ -516,11 +496,10 @@ export default function WelcomeReveal3D({ onComplete, onRevealStart }) {
     >
       <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
 
-      {/* HUD frame */}
+      {/* HUD corner frame */}
       <m.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 font-mono text-[10px] uppercase tracking-[0.3em]"
-        style={{ color: 'var(--txm)' }}
+        className="pointer-events-none absolute inset-0"
         initial={{ opacity: 0 }}
         animate={{ opacity: isRevealing ? 0 : 1 }}
         transition={{ duration: isRevealing ? 0.35 : 1, delay: isRevealing ? 0 : 0.3 }}
@@ -537,42 +516,6 @@ export default function WelcomeReveal3D({ onComplete, onRevealStart }) {
             style={{ borderColor: 'color-mix(in srgb, var(--acc) 55%, transparent)' }}
           />
         ))}
-
-        <div className="absolute left-9 top-8 sm:left-12 sm:top-10">
-          <div className="font-semibold" style={{ color: 'var(--acc)' }}>
-            Prem M
-          </div>
-          <div className="mt-1">Portfolio · {clock.getFullYear()}</div>
-        </div>
-
-        <div className="absolute right-9 top-8 text-right sm:right-12 sm:top-10">
-          <div className="flex items-center justify-end gap-2">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: 'var(--acc)' }} />
-            {phase === 'loading' ? 'Booting' : 'Online'}
-          </div>
-          <div className="mt-1 tabular-nums">
-            {clock.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
-          </div>
-        </div>
-
-        <div className="absolute bottom-8 left-9 h-4 overflow-hidden sm:bottom-10 sm:left-12">
-          <AnimatePresence mode="wait">
-            <m.div
-              key={roleIdx}
-              initial={{ y: 12, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -12, opacity: 0 }}
-              transition={{ duration: 0.35 }}
-              style={{ color: 'var(--acc2)' }}
-            >
-              {ROLES[roleIdx]}
-            </m.div>
-          </AnimatePresence>
-        </div>
-
-        <div ref={coordsRef} className="absolute bottom-8 right-9 hidden tabular-nums sm:bottom-10 sm:right-12 sm:block">
-          X 0000 · Y 0000
-        </div>
       </m.div>
 
       {/* HUD text below the planet */}
