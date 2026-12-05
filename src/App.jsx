@@ -1,15 +1,16 @@
-import React, { useState, useEffect, useCallback, Suspense } from 'react';
+import React, { useState, useEffect, useCallback, useRef, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { FaGithub, FaLinkedinIn, FaYoutube, FaXTwitter } from 'react-icons/fa6';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import LoadingScreen from './components/LoadingScreen';
-import WelcomeRevealScreen from './components/WelcomeRevealScreen';
+import WelcomeRevealScreen from './components/WelcomeReveal3D';
 import ErrorBoundary from './components/ErrorBoundary';
 import GalaxyBackground from './components/effects/GalaxyBackground';
 import ErrorPage from './pages/ErrorPage';
+import { SceneActiveContext } from './context/SceneContext';
 
 // Lazy loaded below-the-fold sections for faster initial load
 const About = React.lazy(() => import('./components/About'));
@@ -20,6 +21,8 @@ const Projects = React.lazy(() => import('./components/Projects'));
 const Testimonials = React.lazy(() => import('./components/Testimonials'));
 const Contact = React.lazy(() => import('./components/Contact'));
 
+const INTRO_SEEN_KEY = 'portfolio_intro_seen';
+
 // Pages
 const Review = React.lazy(() => import('./pages/Review'));
 const AdminTestimonials = React.lazy(() => import('./pages/AdminTestimonials'));
@@ -29,15 +32,12 @@ const Portfolio = ({ visitorCount }) => (
     <Navbar />
     <main>
       <Hero />
-      <Suspense fallback={null}>
-        <About />
-        <Journey />
-        <SkillsCarousel />
-        <Certificates />
-        <Projects />
-        <Testimonials />
-        <Contact />
-      </Suspense>
+      {/* One boundary per section so a slow chunk never holds back the others */}
+      {[About, Journey, SkillsCarousel, Certificates, Projects, Testimonials, Contact].map((Section, i) => (
+        <Suspense key={i} fallback={null}>
+          <Section />
+        </Suspense>
+      ))}
     </main>
 
     <footer
@@ -47,7 +47,7 @@ const Portfolio = ({ visitorCount }) => (
         backgroundColor: 'color-mix(in srgb, var(--color-background) 90%, transparent)',
       }}
     >
-      <motion.div
+      <m.div
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -64,7 +64,7 @@ const Portfolio = ({ visitorCount }) => (
 
             {/* Live Visitor Counter */}
             {visitorCount !== null && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
@@ -77,7 +77,7 @@ const Portfolio = ({ visitorCount }) => (
                 <span className="text-sm font-semibold tracking-wide">
                   {visitorCount.toLocaleString()}+ Visitors
                 </span>
-              </motion.div>
+              </m.div>
             )}
           </div>
 
@@ -100,38 +100,76 @@ const Portfolio = ({ visitorCount }) => (
             </a>
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </footer>
   </>
 );
 
 function App() {
   const location = useLocation();
-  const [introDone, setIntroDone] = useState(false);
+  // Intro plays once per browser session, and never when someone deep-links to a section
+  const [introDone, setIntroDone] = useState(() => {
+    if (window.location.hash) return true;
+    try {
+      return sessionStorage.getItem(INTRO_SEEN_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [revealStarted, setRevealStarted] = useState(false);
   const [visitorCount, setVisitorCount] = useState(null);
 
   const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
+    try {
+      sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+    } catch {
+      // private mode — intro will simply show again next load
+    }
   }, []);
 
   const showIntro = location.pathname === '/' && !introDone;
+  // Scenes behind the intro only need to render once the reveal starts uncovering them
+  const scenesActive = !showIntro || revealStarted;
+  const handleRevealStart = useCallback(() => setRevealStarted(true), []);
 
+  // Start at the top unless the URL points at a section (e.g. /#projects)
   useEffect(() => {
     window.history.scrollRestoration = 'manual';
+    if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
 
-    if (window.location.hash) {
-      window.location.hash = '';
-    }
+  // Deep links on first load: sections are lazy-loaded, so wait for the target to exist.
+  // (Later in-page nav clicks are native anchor scrolls and need no help.)
+  const deepLinkDone = useRef(false);
+  useEffect(() => {
+    if (deepLinkDone.current || showIntro || location.pathname !== '/') return undefined;
+    deepLinkDone.current = true;
+    if (!location.hash) return undefined;
+    const id = decodeURIComponent(location.hash.slice(1));
+    let misses = 0;
+    let hits = 0;
+    let timer = 0;
+    const attempt = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: hits === 0 ? 'instant' : 'smooth', block: 'start' });
+        hits += 1;
+        // sections above may still be loading and push the target down — correct once more
+        if (hits < 2) timer = window.setTimeout(attempt, 700);
+      } else if (misses++ < 25) {
+        timer = window.setTimeout(attempt, 120); // retry for ~3s while the chunk loads
+      }
+    };
+    attempt();
+    return () => window.clearTimeout(timer);
+  }, [showIntro, location.pathname, location.hash]);
 
-    window.scrollTo({
-      top: 0,
-      behavior: 'instant',
-    });
-
-    // Defer visitor counter telemetry until after initial paint
-    const scheduleIdle = window.requestIdleCallback || ((cb) => window.setTimeout(cb, 150));
+  // Visitor counter: non-critical, so wait until the intro is gone and the browser is idle
+  useEffect(() => {
+    if (showIntro) return undefined;
+    const scheduleIdle = window.requestIdleCallback || ((cb) => window.setTimeout(cb, 300));
     const cancelIdle = window.cancelIdleCallback || window.clearTimeout;
-
     const idleId = scheduleIdle(() => {
       import('./utils/visitorCounter')
         .then(({ incrementVisitorCount }) => incrementVisitorCount())
@@ -142,15 +180,15 @@ function App() {
           // Non-critical telemetry; fail silently
         });
     });
-
     return () => cancelIdle(idleId);
-  }, []);
+  }, [showIntro]);
 
   return (
     <div className="min-h-screen bg-background text-pearl relative selection:bg-primary/30 selection:text-pearl transition-colors duration-300">
-      {showIntro && <WelcomeRevealScreen onComplete={handleIntroComplete} />}
-      <GalaxyBackground />
-      
+      {showIntro && <WelcomeRevealScreen onComplete={handleIntroComplete} onRevealStart={handleRevealStart} />}
+      {scenesActive && <GalaxyBackground />}
+
+      <SceneActiveContext.Provider value={scenesActive}>
       <div className="relative z-10">
         <ErrorBoundary>
           <Suspense fallback={<LoadingScreen isLoading />}>
@@ -163,6 +201,7 @@ function App() {
           </Suspense>
         </ErrorBoundary>
       </div>
+      </SceneActiveContext.Provider>
     </div>
   );
 }

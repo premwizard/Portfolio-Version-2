@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { supabase, isSupabaseReachable, markSupabaseNetworkError } from '../lib/supabase';
 import { sanitizeLinkedinUrl } from '../utils/sanitize';
 import { FaQuoteLeft, FaStar, FaLinkedin } from 'react-icons/fa';
 import Avatar from './Avatar';
@@ -27,33 +26,40 @@ const Testimonials = () => {
     return () => observer.disconnect();
   }, []);
 
-  const fetchTestimonials = async () => {
-    if (!supabase || !isSupabaseReachable()) {
-      setIsLoading(false);
-      return;
-    }
-
-    try {
-      const { data, error } = await supabase
-        .from('testimonials')
-        .select('id, name, role, company, feedback, linkedin, rating, created_at')
-        .eq('status', 'approved')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        markSupabaseNetworkError(error);
-        return;
-      }
-      setTestimonials(Array.isArray(data) ? data : []);
-    } catch (error) {
-      markSupabaseNetworkError(error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
+  // Supabase (~50 KB gz) is imported on demand, once the browser is idle, to keep it off the critical path
   useEffect(() => {
-    fetchTestimonials();
+    let cancelled = false;
+    const run = async () => {
+      try {
+        const { supabase, isSupabaseReachable, markSupabaseNetworkError } = await import('../lib/supabase');
+        if (!supabase || !isSupabaseReachable()) return;
+        try {
+          const { data, error } = await supabase
+            .from('testimonials')
+            .select('id, name, role, company, feedback, linkedin, rating, created_at')
+            .eq('status', 'approved')
+            .order('created_at', { ascending: false });
+          if (error) {
+            markSupabaseNetworkError(error);
+            return;
+          }
+          if (!cancelled) setTestimonials(Array.isArray(data) ? data : []);
+        } catch (error) {
+          markSupabaseNetworkError(error);
+        }
+      } catch {
+        // chunk failed to load (offline) — section shows its empty state
+      } finally {
+        if (!cancelled) setIsLoading(false);
+      }
+    };
+    const scheduleIdle = window.requestIdleCallback || ((cb) => window.setTimeout(cb, 200));
+    const cancelIdle = window.cancelIdleCallback || window.clearTimeout;
+    const id = scheduleIdle(run);
+    return () => {
+      cancelled = true;
+      cancelIdle(id);
+    };
   }, []);
 
   const handleCarouselChange = useCallback((index) => {

@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Crown, X } from 'lucide-react';
 
 /**
@@ -22,7 +22,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'ServiceNow',
     date: 'Sep 2025',
     link: '/certificates/servicenow.png',
-    image: '/certificates/servicenow.png',
+    image: '/certificates/thumbs/servicenow.webp',
     category: 'AI/ML',
     description: 'Executive-level AI leadership and Agentic AI mastery.',
   },
@@ -36,7 +36,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Databricks Academy',
     date: 'Oct 2025',
     link: '/certificates/databricks.png',
-    image: '/certificates/databricks.png',
+    image: '/certificates/thumbs/databricks.webp',
     category: 'AI/ML',
     description: 'Advanced generative AI fundamentals and architectures.',
   },
@@ -52,7 +52,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Microsoft',
     date: 'Sep 2025',
     link: '/certificates/azureai.png',
-    image: '/certificates/azureai.png',
+    image: '/certificates/thumbs/azureai.webp',
     category: 'AI/ML',
     description: 'Core AI concepts and Azure AI services.',
   },
@@ -66,7 +66,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Reccsar Private Limited',
     date: 'NOV 2024',
     link: '/certificates/DL.jpg',
-    image: '/certificates/DL.jpg',
+    image: '/certificates/thumbs/DL.webp',
     category: 'AI/ML',
     description: 'Deep learning architectures and neural networks.',
   },
@@ -82,7 +82,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Databricks Academy',
     date: 'Oct 2025',
     link: '/certificates/databricksaws.png',
-    image: '/certificates/databricksaws.png',
+    image: '/certificates/thumbs/databricksaws.webp',
     category: 'Cloud',
     description: 'Data platform architecture on AWS and Databricks.',
   },
@@ -96,7 +96,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'NPTEL',
     date: 'OCT 2024',
     link: '/certificates/CLOUD  COMMPUTING.jpg',
-    image: '/certificates/CLOUD  COMMPUTING.jpg',
+    image: '/certificates/thumbs/CLOUD  COMMPUTING.webp',
     category: 'Cloud',
     description: 'Cloud architecture, services, and enterprise deployment.',
   },
@@ -110,7 +110,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Code Signal',
     date: 'Aug 2025',
     link: '/certificates/codesignalMCEWAWS.png',
-    image: '/certificates/codesignalMCEWAWS.png',
+    image: '/certificates/thumbs/codesignalMCEWAWS.webp',
     category: 'Cloud',
     description: 'Cloud engineering with AWS SDK and Python automation.',
   },
@@ -127,7 +127,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Maiyyam',
     date: 'FEB 2025',
     link: '/certificates/UX Design.png',
-    image: '/certificates/UX Design.png',
+    image: '/certificates/thumbs/UX Design.webp',
     category: 'UI/UX',
     description: 'Full UI/UX design principles and prototyping.',
   },
@@ -141,7 +141,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'FreeCodeCamp',
     date: 'APR 2025',
     link: '/certificates/RWD.png',
-    image: '/certificates/RWD.png',
+    image: '/certificates/thumbs/RWD.webp',
     category: 'Web Development',
     description: 'Mobile-first responsive design and CSS layouts.',
   },
@@ -155,7 +155,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Gyan Ganga Institute of Technology and Science',
     date: 'July 2025',
     link: '/certificates/react.jpg',
-    image: '/certificates/react.jpg',
+    image: '/certificates/thumbs/react.webp',
     category: 'Web Development',
     description: 'Advanced React patterns and component architecture.',
   },
@@ -169,7 +169,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Maiyyam',
     date: 'MAY 2025',
     link: '/certificates/FSD MAiyyam.png',
-    image: '/certificates/FSD MAiyyam.png',
+    image: '/certificates/thumbs/FSD MAiyyam.webp',
     category: 'Web Development',
     description: 'Full-stack MERN development and production engineering.',
   },
@@ -185,7 +185,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Postman',
     date: 'JUN 2025',
     link: '/certificates/postman.png',
-    image: '/certificates/postman.png',
+    image: '/certificates/thumbs/postman.webp',
     category: 'Web Development',
     description: 'API testing and REST fundamentals mastery.',
   },
@@ -202,7 +202,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'MongoDB University',
     date: 'JUN 2025',
     link: '/certificates/intro to mongodb.png',
-    image: '/certificates/intro to mongodb.png',
+    image: '/certificates/thumbs/intro to mongodb.webp',
     category: 'Web Development',
     description: 'NoSQL database design and MongoDB fundamentals.',
   },
@@ -216,7 +216,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Mind Luster',
     date: 'MAY 2025',
     link: '/certificates/pythonflask.png',
-    image: '/certificates/pythonflask.png',
+    image: '/certificates/thumbs/pythonflask.webp',
     category: 'Web Development',
     description: 'Flask web framework and Python backend development.',
   },
@@ -230,7 +230,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Infosys SpringBoard',
     date: 'Aug 2025',
     link: '/certificates/promptinfosys.png',
-    image: '/certificates/promptinfosys.png',
+    image: '/certificates/thumbs/promptinfosys.webp',
     category: 'AI/ML',
     description: 'Prompt engineering for LLMs and AI applications.',
   },
@@ -246,7 +246,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Reccsar Private Limited',
     date: 'NOV 2024',
     link: '/certificates/NLP.jpg',
-    image: '/certificates/NLP.jpg',
+    image: '/certificates/thumbs/NLP.webp',
     category: 'AI/ML',
     description: 'NLP techniques and language understanding models.',
   },
@@ -260,7 +260,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'KPR Institute of Engineering and Technology',
     date: 'JAN 2025',
     link: '/certificates/PWA.jpg',
-    image: '/certificates/PWA.jpg',
+    image: '/certificates/thumbs/PWA.webp',
     category: 'Web Development',
     description: 'Progressive web app development and modern patterns.',
   },
@@ -274,7 +274,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'CISCO Networking Academy',
     date: 'JUN 2025',
     link: '/certificates/python essentials 1.png',
-    image: '/certificates/python essentials 1.png',
+    image: '/certificates/thumbs/python essentials 1.webp',
     category: 'Python',
     description: 'Python fundamentals and essential programming concepts.',
   },
@@ -288,7 +288,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Code Signal',
     date: 'Sep 2025',
     link: '/certificates/mastering A&DS In python.png',
-    image: '/certificates/mastering A&DS In python.png',
+    image: '/certificates/thumbs/mastering A&DS In python.webp',
     category: 'Python',
     description: 'Advanced algorithms and data structure optimization.',
   },
@@ -303,7 +303,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'AWS Training and Certification',
     date: 'July 2025',
     link: '/certificates/intro to ML art of the possible.png',
-    image: '/certificates/intro to ML art of the possible.png',
+    image: '/certificates/thumbs/intro to ML art of the possible.webp',
     category: 'AI/ML',
     description: 'ML fundamentals and practical applications overview.',
   },
@@ -318,7 +318,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'AWS Training and Certification',
     date: 'Aug 2025',
     link: '/certificates/fundamentals of MLandAI.png',
-    image: '/certificates/fundamentals of MLandAI.png',
+    image: '/certificates/thumbs/fundamentals of MLandAI.webp',
     category: 'AI/ML',
     description: 'Core concepts of machine learning and AI systems.',
   },
@@ -332,7 +332,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'Langchain Academy',
     date: 'Aug 2025',
     link: '/certificates/intro to langsmith.png',
-    image: '/certificates/intro to langsmith.png',
+    image: '/certificates/thumbs/intro to langsmith.webp',
     category: 'AI/ML',
     description: 'LangSmith development tools for LLM engineering.',
   },
@@ -347,7 +347,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'AWS Training and Certification',
     date: 'Oct 2025',
     link: '/certificates/ml terminology.png',
-    image: '/certificates/ml terminology.png',
+    image: '/certificates/thumbs/ml terminology.webp',
     category: 'AI/ML',
     description: 'ML terminology, workflows, and industry processes.',
   },
@@ -361,7 +361,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'AWS Training and Certification',
     date: 'Oct 2025',
     link: '/certificates/intro to aws sagemaker.png',
-    image: '/certificates/intro to aws sagemaker.png',
+    image: '/certificates/thumbs/intro to aws sagemaker.webp',
     category: 'Cloud',
     description: 'AWS SageMaker for machine learning at scale.',
   },
@@ -375,7 +375,7 @@ const CERTIFICATE_PIECES = [
     issuer: 'AWS Training and Certification',
     date: 'Oct 2025',
     link: '/certificates/ML Project AWS.png',
-    image: '/certificates/ML Project AWS.png',
+    image: '/certificates/thumbs/ML Project AWS.webp',
     category: 'AI/ML',
     description: 'ML project planning and implementation strategies.',
   },
@@ -438,7 +438,7 @@ function ChessPiece({
     : 1.14;
 
   return (
-    <motion.button
+    <m.button
       type="button"
       aria-label={`${cert.title}. ${flipped ? 'Show piece face' : 'Show certificate'}.`}
       animate={{ scale: baseScale }}
@@ -461,7 +461,7 @@ function ChessPiece({
       }}
       whileTap={{ scale: 1.02 }}
     >
-      <motion.div
+      <m.div
         className="relative h-[88%] w-[88%]"
         style={{ transformStyle: 'preserve-3d' }}
         animate={{ rotateY: flipped ? 180 : 0 }}
@@ -517,8 +517,8 @@ function ChessPiece({
             <p className="text-left text-[0.5rem] text-[var(--pt)]/80">{cert.issuer}</p>
           </div>
         </div>
-      </motion.div>
-    </motion.button>
+      </m.div>
+    </m.button>
   );
 }
 
@@ -597,7 +597,7 @@ const Certificates = () => {
       </div>
 
       <div className="relative mx-auto max-w-7xl">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
@@ -612,7 +612,7 @@ const Certificates = () => {
             Each piece is a credential. Hover to lift and reveal the court dossier; click to flip
             and read the decree on the underside. Conquer the board.
           </p>
-        </motion.div>
+        </m.div>
 
 
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-8">
@@ -692,7 +692,7 @@ const Certificates = () => {
             <div className="sticky top-28 min-h-[320px] rounded-2xl border border-[var(--acc)]/20 bg-[var(--surf)]/95 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-md">
               <AnimatePresence mode="wait">
                 {pinnedCert || hoveredCert ? (
-                  <motion.div
+                  <m.div
                     key={(pinnedCert || hoveredCert).id}
                     initial={{ opacity: 0, x: 12 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -726,9 +726,9 @@ const Certificates = () => {
                     >
                       Open credential
                     </a>
-                  </motion.div>
+                  </m.div>
                 ) : (
-                  <motion.div
+                  <m.div
                     key="empty"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -738,7 +738,7 @@ const Certificates = () => {
                     <p className="max-w-[240px] text-sm text-[var(--pt)]/60">
                       Hover a piece on the board to summon the full royal dossier here.
                     </p>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -748,14 +748,14 @@ const Certificates = () => {
 
       <AnimatePresence>
         {mobilePanelOpen && (pinnedCert || hoveredCert) && (
-          <motion.div
+          <m.div
             className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 backdrop-blur-sm lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeMobilePanel}
           >
-            <motion.div
+            <m.div
               className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-[var(--acc)]/25 border-b-0 bg-[var(--bg)] p-6 shadow-[0_-20px_60px_rgba(0,0,0,0.5)]"
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
@@ -800,8 +800,8 @@ const Certificates = () => {
               >
                 Open credential
               </a>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

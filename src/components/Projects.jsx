@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { GitBranch, Sparkles, Terminal, AlertTriangle } from 'lucide-react';
 
 const projects = [
@@ -156,7 +156,7 @@ const Projects = () => {
   return (
     <section id="projects" className="relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip bg-transparent">
       <div className="max-w-7xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -170,10 +170,10 @@ const Projects = () => {
           <p className="mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--txs)]">
             Choose a prompt and let the AI select the optimal project, or force an override to browse all work.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -250,9 +250,9 @@ const Projects = () => {
             >
               <AlertTriangle size={16} /> Override AI
             </button>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -292,12 +292,12 @@ const Projects = () => {
               )}
             </div>
 
-          </motion.div>
+          </m.div>
         </div>
       </div>
 
       {showAll && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -330,7 +330,7 @@ const Projects = () => {
               ))}
             </div>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </section>
   );

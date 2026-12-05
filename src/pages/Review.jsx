@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -118,7 +118,7 @@ const Review = () => {
           ← Back to Portfolio
         </button>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -213,7 +213,7 @@ const Review = () => {
               {isSubmitting ? 'Submitting...' : 'Submit Review'}
             </button>
           </form>
-        </motion.div>
+        </m.div>
       </div>
       <ToastContainer theme="dark" position="bottom-right" />
     </div>

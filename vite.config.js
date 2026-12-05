@@ -20,7 +20,6 @@ export default defineConfig({
           if (id.includes('react-dom') || id.includes('react-router-dom') || id.includes('/react/')) {
             return 'react-vendor';
           }
-          if (id.includes('framer-motion')) return 'motion';
           if (id.includes('@supabase')) return 'supabase';
           if (id.includes('swiper')) return 'swiper';
           if (id.includes('gsap')) return 'gsap';

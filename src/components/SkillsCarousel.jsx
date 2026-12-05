@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import {
@@ -68,7 +68,7 @@ const SkillsCarousel = () => {
   return (
     <section id="skills-carousel" className="relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip bg-transparent transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -82,11 +82,11 @@ const SkillsCarousel = () => {
           <p className="mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--txs)]">
             Languages, frameworks, cloud platforms, and AI tooling powering my builds.
           </p>
-        </motion.div>
+        </m.div>
 
         <AnimatePresence mode="wait">
           {!showAll ? (
-            <motion.div
+            <m.div
               key="carousel"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -141,9 +141,9 @@ const SkillsCarousel = () => {
                   );  
                 })}
               </Swiper>
-            </motion.div>
+            </m.div>
           ) : (
-            <motion.div
+            <m.div
               key="grid"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -155,7 +155,7 @@ const SkillsCarousel = () => {
                 {skills.map((skill, index) => {
                   const IconComponent = skill.icon;
                   return (
-                    <motion.div
+                    <m.div
                       key={index}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -186,21 +186,21 @@ const SkillsCarousel = () => {
                           </h3>
                         </div>
                       </div>
-                    </motion.div>
+                    </m.div>
                   );
                 })}
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="mt-12 flex justify-center"
         >
-          <motion.button
+          <m.button
             onClick={() => setShowAll(!showAll)}
             className="group relative px-6 py-2 rounded-full border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary font-medium text-sm transition-all duration-300 hover:border-primary/50 hover:shadow-[0_0_20px_var(--border2)]"
             whileHover={{ scale: 1.05 }}
@@ -208,8 +208,8 @@ const SkillsCarousel = () => {
           >
             <span className="relative z-10">{showAll ? 'Show Less' : 'Show All'}</span>
             <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"></div>
-          </motion.button>
-        </motion.div>
+          </m.button>
+        </m.div>
       </div>
     </section>
   );

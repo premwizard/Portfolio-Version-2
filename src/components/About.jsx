@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { m, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 const ProfileCard3D = () => {
   const cardRef = useRef(null);
@@ -54,7 +54,7 @@ const ProfileCard3D = () => {
         aria-hidden="true"
       />
 
-      <motion.div
+      <m.div
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -74,7 +74,7 @@ const ProfileCard3D = () => {
         className="relative w-full rounded-3xl border p-3 backdrop-blur-md"
       >
         {/* Dynamic 3D specular glare overlay */}
-        <motion.div
+        <m.div
           className="pointer-events-none absolute inset-0 z-20 rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{ background: sheenBackground }}
           aria-hidden="true"
@@ -96,7 +96,7 @@ const ProfileCard3D = () => {
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg)]/40 via-transparent to-transparent" />
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 };
@@ -108,7 +108,7 @@ const About = () => {
       className="relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip bg-transparent transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -122,10 +122,10 @@ const About = () => {
           <p className="mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--txs)]">
             AI Product Engineer crafting intelligent, scalable, and user-centered full-stack systems.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -157,9 +157,9 @@ const About = () => {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.92 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -167,7 +167,7 @@ const About = () => {
             className="relative flex justify-center order-1 lg:order-2 group"
           >
             <ProfileCard3D />
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

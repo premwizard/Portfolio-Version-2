@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import SpecularButton from './SpecularButton';
 
 /* ─────────────────────────  DATA  ───────────────────────── */
@@ -73,7 +73,7 @@ const BookPage = ({ title, items, isLeft, currentPage }) => {
   const romanNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
   return (
-    <motion.div
+    <m.div
       className={`relative h-full w-full bg-gradient-to-br from-background via-background/95 to-background/90 backdrop-blur-sm border-r border-primary/20 ${isLeft ? 'rounded-l-2xl' : 'rounded-r-2xl'
         }`}
       initial={{ rotateY: isLeft ? -90 : 90, opacity: 0 }}
@@ -97,7 +97,7 @@ const BookPage = ({ title, items, isLeft, currentPage }) => {
         {/* Content */}
         <div className="flex-1 space-y-6">
           {items.map((item, index) => (
-            <motion.div
+            <m.div
               key={item.id}
               className="space-y-2"
               initial={{ opacity: 0, y: 20 }}
@@ -127,7 +127,7 @@ const BookPage = ({ title, items, isLeft, currentPage }) => {
                   <span className="text-xs font-medium tracking-wider text-[var(--acc)]">CURRENT</span>
                 </div>
               )}
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
@@ -138,7 +138,7 @@ const BookPage = ({ title, items, isLeft, currentPage }) => {
           </span>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 
@@ -217,7 +217,7 @@ const NavigationButtons = ({ currentChapter, totalChapters, onPrev, onNext }) =>
 
 /* ───────────────────  DOWNLOAD RESUME BUTTON  ───────────── */
 const DownloadResumeButton = () => (
-  <motion.a
+  <m.a
     href="/resume.pdf"
     download="Prem_M_Resume.pdf"
     className="group relative inline-block px-8 py-4 bg-gradient-to-r from-primary to-warm border border-primary/50 rounded-lg text-background font-semibold hover:shadow-xl hover:shadow-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background transition-all duration-500 overflow-hidden"
@@ -227,7 +227,7 @@ const DownloadResumeButton = () => (
     <span className="font-serif italic relative z-10">Download Resume</span>
     <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-warm to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
     <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-primary/20 via-transparent to-warm/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-  </motion.a>
+  </m.a>
 );
 
 /* ═══════════════════  MAIN JOURNEY SECTION  ═════════════════ */
@@ -261,7 +261,7 @@ const Journey = () => {
     <section id="journey" className="relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip bg-transparent">
       <div className="w-full max-w-7xl mx-auto">
         {/* Section header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -278,11 +278,11 @@ const Journey = () => {
           <p className="mx-auto max-w-2xl text-sm sm:text-base text-[var(--txs)] leading-relaxed">
             An open book of experiences and education — each page a chapter in the story of growth and discovery.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Book container */}
         <div className="relative max-w-6xl mx-auto">
-          <motion.div
+          <m.div
             className="relative z-10 rounded-3xl border border-[var(--border2)] bg-[var(--surf)]/85 backdrop-blur-md shadow-2xl shadow-primary/15 overflow-hidden"
             style={{ height: 'auto' }}
             initial={{ opacity: 0, scale: 0.9 }}
@@ -298,7 +298,7 @@ const Journey = () => {
                 </h3>
                 <div className="space-y-6">
                   {experienceData.map((item, index) => (
-                    <motion.div
+                    <m.div
                       key={item.id}
                       className="space-y-2"
                       initial={{ opacity: 0, y: 20 }}
@@ -328,7 +328,7 @@ const Journey = () => {
                           <span className="text-xs font-medium tracking-wider text-[var(--acc)]">CURRENT</span>
                         </div>
                       )}
-                    </motion.div>
+                    </m.div>
                   ))}
                 </div>
               </div>
@@ -339,7 +339,7 @@ const Journey = () => {
                 </h3>
                 <div className="space-y-6">
                   {educationData.map((item, index) => (
-                    <motion.div
+                    <m.div
                       key={item.id}
                       className="space-y-2"
                       initial={{ opacity: 0, y: 20 }}
@@ -360,7 +360,7 @@ const Journey = () => {
                       <p className="text-[var(--txs)] leading-relaxed text-sm">
                         {item.description}
                       </p>
-                    </motion.div>
+                    </m.div>
                   ))}
                 </div>
 
@@ -407,7 +407,7 @@ const Journey = () => {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Navigation - only show on desktop */}
           <div className="hidden md:block">

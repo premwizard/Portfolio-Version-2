@@ -1,6 +1,7 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Home, RotateCcw, ArrowLeft } from 'lucide-react';
+import ErrorScene3D from '../components/ErrorScene3D';
 
 const STATUS_PRESETS = {
   '404': {
@@ -55,7 +56,7 @@ export default function ErrorPage({
 
   return (
     <main
-      className="relative min-h-screen flex items-center justify-center px-6 py-16 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center gap-2 px-6 py-12 overflow-hidden"
       style={{ backgroundColor: 'var(--bg)', color: 'var(--tx)' }}
       aria-labelledby="error-page-heading"
     >
@@ -88,7 +89,17 @@ export default function ErrorPage({
         />
       </svg>
 
-      <motion.section
+      {/* Interactive 3D status code */}
+      <m.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6 }}
+        className="relative z-10 flex w-full justify-center"
+      >
+        <ErrorScene3D code={preset.code} />
+      </m.div>
+
+      <m.section
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
@@ -104,15 +115,6 @@ export default function ErrorPage({
         >
           {preset.eyebrow}
         </p>
-
-        <div
-          className="mb-4 text-7xl sm:text-8xl font-bold tracking-tight text-glow select-none"
-          style={{ color: 'var(--acc)' }}
-          aria-hidden="true"
-        >
-          {preset.code}
-        </div>
-
         <h1
           id="error-page-heading"
           className="mb-3 text-2xl sm:text-3xl font-bold tracking-tight"
@@ -173,7 +175,7 @@ export default function ErrorPage({
             </button>
           )}
         </div>
-      </motion.section>
+      </m.section>
     </main>
   );
 }

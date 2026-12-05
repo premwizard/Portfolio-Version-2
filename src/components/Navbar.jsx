@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
+import { m, AnimatePresence, LayoutGroup } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
 
 const SECTION_IDS = [
@@ -147,7 +147,7 @@ const Navbar = () => {
                   >
                     {link.label}
                     {isActive && (
-                      <motion.span
+                      <m.span
                         layoutId="nav-indicator"
                         className="absolute bottom-0 left-0 right-0 h-[2px]"
                         style={{ backgroundColor: 'var(--color-primary)' }}
@@ -170,7 +170,7 @@ const Navbar = () => {
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setMobileOpen((o) => !o)}
             >
-              <motion.span
+              <m.span
                 className="absolute left-1/2 top-1/2 block h-0.5 w-5 -translate-x-1/2 rounded-full"
                 style={{ backgroundColor: 'var(--color-text-secondary)' }}
                 animate={
@@ -180,7 +180,7 @@ const Navbar = () => {
                 }
                 transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
               />
-              <motion.span
+              <m.span
                 className="absolute left-1/2 top-1/2 block h-0.5 w-5 -translate-x-1/2 rounded-full"
                 style={{ backgroundColor: 'var(--color-text-secondary)' }}
                 animate={
@@ -190,7 +190,7 @@ const Navbar = () => {
                 }
                 transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
               />
-              <motion.span
+              <m.span
                 className="absolute left-1/2 top-1/2 block h-0.5 w-5 -translate-x-1/2 rounded-full"
                 style={{ backgroundColor: 'var(--color-text-secondary)' }}
                 animate={
@@ -208,7 +208,7 @@ const Navbar = () => {
       <AnimatePresence>
         {mobileOpen && (
           <>
-            <motion.button
+            <m.button
               key="nav-drawer-backdrop"
               type="button"
               aria-label="Close menu"
@@ -220,7 +220,7 @@ const Navbar = () => {
               transition={{ duration: 0.25 }}
               onClick={closeMobile}
             />
-            <motion.aside
+            <m.aside
               key="nav-drawer-panel"
               className="fixed inset-y-0 right-0 z-[70] flex w-full max-w-sm flex-col backdrop-blur-xl md:hidden transition-colors duration-300"
               style={{
@@ -275,7 +275,7 @@ const Navbar = () => {
                   Hire me
                 </a>
               </div>
-            </motion.aside>
+            </m.aside>
           </>
         )}
       </AnimatePresence>

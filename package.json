@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
     "@supabase/supabase-js": "^2.108.2",
     "emailjs-com": "^3.2.0",
     "framer-motion": "^12.40.0",

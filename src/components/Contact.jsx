@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import emailjs from 'emailjs-com';
 import { isValidEmail, sanitizeMultiline, sanitizeSingleLine } from '../utils/sanitize';
 
@@ -215,21 +215,21 @@ const Contact = () => {
     <section id="contact" className="relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip bg-transparent">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12 sm:mb-14">
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--tx)]"
           >
             Get in <span className="text-primary italic font-serif text-glow">Touch</span>
-          </motion.h2>
+          </m.h2>
           <div className="mx-auto mt-4 mb-4 h-px w-28 bg-gradient-to-r from-transparent via-[var(--acc)] to-transparent" />
           <p className="text-[var(--txs)] max-w-2xl mx-auto leading-relaxed text-sm sm:text-base">
             Experience a terminal-inspired contact flow for instant context, quick replies, and seamless email delivery.
           </p>
         </div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
@@ -264,7 +264,7 @@ const Contact = () => {
 
             <div className="space-y-4">
               {history.map((item, index) => (
-                <motion.div
+                <m.div
                   key={`${item.from}-${index}-${item.text.slice(0, 10)}`}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -280,7 +280,7 @@ const Contact = () => {
                   >
                     {item.text}
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
@@ -362,7 +362,7 @@ const Contact = () => {
               )}
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

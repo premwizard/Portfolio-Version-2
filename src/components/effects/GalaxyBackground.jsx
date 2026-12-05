@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import Galaxy from './Galaxy';
+import { isLowPowerDevice } from '../../utils/device';
 
 const DARK_STAR_COLORS = ['#ffffff', '#ffd9a3', '#d4967a'];
 
@@ -19,7 +20,7 @@ const LightModeBackdrop = () => (
     />
 
     {/* Slow-drifting warm silk aurora ribbons */}
-    <motion.div
+    <m.div
       className="absolute -top-[15%] -left-[10%] h-[65vh] w-[65vw] rounded-full blur-[120px]"
       style={{
         background:
@@ -34,7 +35,7 @@ const LightModeBackdrop = () => (
       transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
     />
 
-    <motion.div
+    <m.div
       className="absolute top-[25%] -right-[15%] h-[60vh] w-[55vw] rounded-full blur-[120px]"
       style={{
         background:
@@ -49,7 +50,7 @@ const LightModeBackdrop = () => (
       transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
     />
 
-    <motion.div
+    <m.div
       className="absolute -bottom-[20%] left-[20%] h-[55vh] w-[60vw] rounded-full blur-[130px]"
       style={{
         background:
@@ -62,18 +63,6 @@ const LightModeBackdrop = () => (
       }}
       transition={{ duration: 32, repeat: Infinity, ease: 'easeInOut' }}
     />
-
-    {/* Subtle celestial hairline arcs */}
-    <svg
-      className="absolute inset-0 h-full w-full opacity-[0.07]"
-      viewBox="0 0 1440 900"
-      preserveAspectRatio="xMidYMid slice"
-      fill="none"
-    >
-      <circle cx="1120" cy="240" r="420" stroke="var(--acc)" strokeWidth="1" />
-      <circle cx="1120" cy="240" r="640" stroke="var(--acc2)" strokeWidth="0.75" strokeDasharray="6 10" />
-      <circle cx="240" cy="760" r="480" stroke="var(--pt)" strokeWidth="1" />
-    </svg>
   </div>
 );
 
@@ -98,7 +87,7 @@ const GalaxyBackground = () => {
   return (
     <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
       <Galaxy
-        density={0.65}
+        density={isLowPowerDevice ? 0.4 : 0.65}
         layers={3}
         glowIntensity={0.25}
         flareIntensity={0.75}
@@ -112,7 +101,7 @@ const GalaxyBackground = () => {
         transparent={true}
         backgroundColor="#080507"
         opacity={0.78}
-        dpr={1.5}
+        dpr={isLowPowerDevice ? 1 : 1.5}
       />
     </div>
   );

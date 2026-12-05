@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useRef, useContext } from 'react';
+import { m } from 'framer-motion';
 import { ArrowRight, Download } from 'lucide-react';
 
-import HeroIllustration from './HeroIllustration';
+import HeroMorph3D from './HeroMorph3D';
 import SpecularButton from './SpecularButton';
+import { SceneActiveContext } from '../context/SceneContext';
 
 const ROLES = [
   'AI Product Engineer',
@@ -11,98 +12,102 @@ const ROLES = [
   'UI/UX Designer',
 ];
 
-const MicroParticles = () => {
-  const particles = React.useMemo(() => {
-    /* eslint-disable react-hooks/purity */
-    return [...Array(20)].map(() => ({
-      width: Math.random() * 2 + 1 + 'px',
-      height: Math.random() * 2 + 1 + 'px',
-      left: `${50 + Math.random() * 50}%`,
-      top: `${Math.random() * 100}%`,
-      opacity: Math.random() * 0.5 + 0.1,
-      animY: [0, -100 - Math.random() * 100],
-      animX: [0, (Math.random() - 0.5) * 50],
-      animOpacity: [0, Math.random() * 0.5 + 0.2, 0],
-      duration: 5 + Math.random() * 5,
-      delay: Math.random() * 5
-    }));
-    /* eslint-enable react-hooks/purity */
-  }, []);
+const FULL_NAME = 'PREM M';
+const LONGEST_ROLE = ROLES.reduce((a, b) => (b.length > a.length ? b : a));
+const EASE = [0.16, 1, 0.3, 1];
 
-  return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-      {particles.map((p, i) => (
-        <motion.div
-          key={i}
-          className="absolute rounded-full bg-[var(--acc)] shadow-[0_0_8px_var(--border2)]"
-          style={{ width: p.width, height: p.height, left: p.left, top: p.top, opacity: p.opacity }}
-          animate={{ y: p.animY, x: p.animX, opacity: p.animOpacity }}
-          transition={{ duration: p.duration, repeat: Infinity, ease: "linear", delay: p.delay }}
-        />
-      ))}
-    </div>
-  );
-};
+/** Blinking text caret. Solid while typing, blinks when idle; fades out when hidden. */
+const Caret = ({ visible, typing }) => (
+  <span
+    aria-hidden="true"
+    className={`hero-caret ${typing ? '' : 'hero-caret--blink'}`}
+    style={{ opacity: visible ? undefined : 0 }}
+  />
+);
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
 const Hero = () => {
-  const [displayText, setDisplayText] = useState('');
-  const fullText = 'PREM M';
-  const [roleIndex, setRoleIndex] = useState(0);
+  const sceneActive = useContext(SceneActiveContext); // false while the welcome intro covers the page
+  const [reduced] = useState(prefersReducedMotion);
+  const [name, setName] = useState(() => (reduced ? FULL_NAME : ''));
+  const [nameDone, setNameDone] = useState(reduced);
+  const [role, setRole] = useState(() => (reduced ? ROLES[0] : ''));
+  const [typing, setTyping] = useState(false);
   const [scrollIndicatorVisible, setScrollIndicatorVisible] = useState(true);
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : false
-  );
   const sectionRef = useRef(null);
   const glowRef = useRef(null);
   const mouseRafRef = useRef(null);
   const mouseCoordsRef = useRef({ x: -1000, y: -1000 });
 
+  // 1) Type the name once, after the intro has revealed the page
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const onChange = (e) => setIsDesktop(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
-  useEffect(() => {
-    let currentText = '';
-    let isDeleting = false;
+    if (!sceneActive || reduced) return undefined;
+    let i = 0;
     let timer;
-
-    const loopTyping = () => {
-      if (!isDeleting && currentText === fullText) {
-        timer = setTimeout(() => {
-          isDeleting = true;
-          loopTyping();
-        }, 3000); // Wait 3 seconds before erasing
-      } else if (isDeleting && currentText === '') {
-        timer = setTimeout(() => {
-          isDeleting = false;
-          loopTyping();
-        }, 800); // Wait a bit before typing again
+    const tick = () => {
+      i += 1;
+      setName(FULL_NAME.slice(0, i));
+      if (i < FULL_NAME.length) {
+        // a space gets a slightly longer beat, like a real typist
+        timer = setTimeout(tick, FULL_NAME[i] === ' ' ? 180 : 85 + Math.random() * 60);
       } else {
-        currentText = isDeleting
-          ? fullText.slice(0, currentText.length - 1)
-          : fullText.slice(0, currentText.length + 1);
-
-        setDisplayText(currentText);
-
-        const speed = isDeleting ? 75 : 150 + Math.random() * 100;
-        timer = setTimeout(loopTyping, speed);
+        setTyping(false);
+        timer = setTimeout(() => setNameDone(true), 900);
       }
     };
-
-    timer = setTimeout(loopTyping, 500);
-
+    timer = setTimeout(() => {
+      setTyping(true);
+      tick();
+    }, 650);
     return () => clearTimeout(timer);
-  }, []);
+  }, [sceneActive, reduced]);
 
+  // 2) Then cycle the roles: type → hold → erase → next
   useEffect(() => {
-    const id = window.setInterval(() => {
-      setRoleIndex((i) => (i + 1) % ROLES.length);
-    }, 2500);
-    return () => window.clearInterval(id);
-  }, []);
+    if (!nameDone || reduced) return undefined;
+    let r = 0;
+    let len = 0;
+    let deleting = false;
+    let timer;
+    const tick = () => {
+      const word = ROLES[r];
+      if (!deleting) {
+        len += 1;
+        setRole(word.slice(0, len));
+        setTyping(true);
+        if (len === word.length) {
+          deleting = true;
+          setTyping(false);
+          timer = setTimeout(tick, 2000);
+          return;
+        }
+        timer = setTimeout(tick, 55 + Math.random() * 45);
+      } else {
+        len -= 1;
+        setRole(word.slice(0, len));
+        setTyping(true);
+        if (len === 0) {
+          deleting = false;
+          r = (r + 1) % ROLES.length;
+          setTyping(false);
+          timer = setTimeout(tick, 380);
+          return;
+        }
+        timer = setTimeout(tick, 30);
+      }
+    };
+    timer = setTimeout(tick, 150);
+    return () => clearTimeout(timer);
+  }, [nameDone, reduced]);
+
+  // entrance animations wait for the intro too
+  const enter = (delay, y = 20) => ({
+    initial: { opacity: 0, y },
+    animate: sceneActive ? { opacity: 1, y: 0 } : { opacity: 0, y },
+    transition: { duration: 0.9, ease: EASE, delay },
+  });
 
   useEffect(() => {
     const onScroll = () => {
@@ -160,72 +165,46 @@ const Hero = () => {
         {/* Content Wrapper */}
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left mt-8 lg:mt-0 pointer-events-auto max-w-2xl w-full shrink-0">
           <div className="w-full">
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+            <m.span
+              {...enter(0.05)}
               className="mb-4 block text-xs font-semibold uppercase tracking-[0.3em] text-[var(--acc)] sm:text-sm"
             >
               Welcome to my world
-            </motion.span>
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            </m.span>
+            <m.h1
+              {...enter(0.15)}
               className="mb-6 text-4xl font-bold leading-tight sm:text-5xl md:text-6xl lg:text-7xl tracking-tight"
             >
-              <span className="text-[var(--acc)] text-glow">
-                {displayText}
+              <span className="sr-only">Prem M</span>
+              {/* invisible copy reserves the final size, so nothing shifts while typing */}
+              <span aria-hidden="true" className="relative inline-block whitespace-nowrap">
+                <span className="invisible">{FULL_NAME}</span>
+                <span className="absolute left-0 top-0 text-[var(--acc)] text-glow">
+                  {name}
+                  <Caret visible={!nameDone} typing={typing && !nameDone} />
+                </span>
               </span>
-              <span className="animate-pulse text-[var(--acc2)] ml-1">|</span>
-            </motion.h1>
+            </m.h1>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+          <m.div
+            {...enter(0.25, 24)}
             className="mb-10 flex flex-nowrap items-center justify-center lg:justify-start gap-3 text-lg font-light md:text-xl text-[var(--txs)] transition-colors duration-300 w-full"
-            style={{ lineHeight: 1 }}
           >
-            <span className="shrink-0" style={{ lineHeight: 1 }}>
-              I am a
+            <span className="shrink-0">I am a</span>
+            <span className="sr-only">{ROLES.join(', ')}</span>
+            <span aria-hidden="true" className="relative inline-block whitespace-nowrap text-left font-medium">
+              <span className="invisible">{LONGEST_ROLE}</span>
+              <span className="absolute left-0 top-0 text-[var(--acc2)]">
+                {role}
+                <Caret visible={nameDone} typing={typing && nameDone} />
+              </span>
             </span>
-            <span
-              className="m-0 max-w-full p-0"
-              style={{
-                height: '1.4em',
-                overflow: 'hidden',
-                display: 'inline-flex',
-                alignItems: 'center',
-                lineHeight: 1,
-              }}
-            >
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={ROLES[roleIndex]}
-                  className="whitespace-nowrap font-medium text-[var(--acc2)]"
-                  style={{
-                    position: 'relative',
-                    display: 'inline-block',
-                    lineHeight: 1,
-                  }}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {ROLES[roleIndex]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-          </motion.div>
+          </m.div>
 
-          {/* 6. Specular CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+          {/* Specular CTA Buttons */}
+          <m.div
+            {...enter(0.35, 28)}
             className="flex flex-col w-full sm:w-auto items-center justify-center lg:justify-start gap-4 sm:flex-row sm:gap-6"
           >
             <SpecularButton
@@ -277,18 +256,16 @@ const Hero = () => {
               <span>Contact Me</span>
               <Download size={18} />
             </SpecularButton>
-          </motion.div>
+          </m.div>
         </div>
 
-        {/* 7. Improve Right-Side Animation (desktop only so mobile never runs hidden 60fps canvas) */}
-        {isDesktop && (
-          <div className="hidden lg:flex w-full flex-1 items-center justify-center pointer-events-auto">
-            <HeroIllustration />
-          </div>
-        )}
+        {/* Interactive 3D particle sculpture (pauses itself when off-screen) */}
+        <div className="flex w-full max-w-[420px] lg:max-w-none flex-1 items-center justify-center pointer-events-auto">
+          <HeroMorph3D />
+        </div>
       </div>
 
-      <motion.div
+      <m.div
         className="pointer-events-none absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2"
         initial={{ opacity: 0 }}
         animate={{ opacity: scrollIndicatorVisible ? 1 : 0 }}
@@ -307,7 +284,7 @@ const Hero = () => {
             height: 40,
           }}
         >
-          <motion.div
+          <m.div
             className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full transition-colors duration-300 bg-[var(--acc)] shadow-[0_0_10px_var(--acc)]"
             animate={{ y: [2, 30, 2] }}
             transition={{
@@ -317,7 +294,7 @@ const Hero = () => {
             }}
           />
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 };
